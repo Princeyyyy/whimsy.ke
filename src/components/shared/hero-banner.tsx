@@ -1,56 +1,15 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, Sparkles } from "lucide-react";
 
-const FLOATING_TILES = [
-  {
-    src: "/products/shoulder-bag.png",
-    alt: "Blush Shoulder Bag",
-    className: "top-[10%] left-[4%] xl:left-[7%] -rotate-6",
-    size: "w-[135px] xl:w-[165px]",
-    delay: 0.25,
-    floatY: -10,
-    duration: 5.5,
-  },
-  {
-    src: "/products/candle-jar.png",
-    alt: "Scented Candle Jar",
-    className: "bottom-[10%] left-[9%] xl:left-[12%] rotate-3",
-    size: "w-[115px] xl:w-[140px]",
-    delay: 0.4,
-    floatY: 8,
-    duration: 6.2,
-  },
-  {
-    src: "/products/tea-set.png",
-    alt: "Ceramic Tea Set",
-    className: "top-[11%] right-[4%] xl:right-[7%] rotate-6",
-    size: "w-[140px] xl:w-[170px]",
-    delay: 0.3,
-    floatY: -12,
-    duration: 5.8,
-  },
-  {
-    src: "/products/journal.png",
-    alt: "Linen Dotty Journal",
-    className: "bottom-[10%] right-[10%] xl:right-[13%] -rotate-4",
-    size: "w-[115px] xl:w-[138px]",
-    delay: 0.45,
-    floatY: 9,
-    duration: 6.5,
-  },
-];
-
 /**
  * Elevated Boutique Editorial Hero:
  * - Soft dreamy blush-pink woven backdrop with subtle ambient glow orbs & gentle scroll parallax
- * - Floating real Whimsy.KE product polaroids softly bobbing on desktop edges
- * - Flawless centerpiece gift note card inside a soft rounded blush frame (zero clipping on ANY viewport!)
- * - Crisp Fraunces editorial serif + Lobster Two script accent + animated shimmer CTA
+ * - Flawless centerpiece gift note card with floating satin bow (zero clipping on ANY viewport!)
+ * - Crisp Fraunces editorial serif + animated shimmer CTA
  */
 export function HeroBanner() {
   const sectionRef = React.useRef<HTMLElement>(null);
@@ -102,34 +61,6 @@ export function HeroBanner() {
         ✧
       </motion.span>
 
-      {/* Floating Real Whimsy.KE Product Polaroids (desktop only) */}
-      {FLOATING_TILES.map((tile) => (
-        <motion.div
-          key={tile.src}
-          initial={{ opacity: 0, scale: 0.85, y: 24 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: tile.delay, ease: [0.22, 1, 0.36, 1] }}
-          className={`pointer-events-none absolute z-10 hidden lg:block ${tile.className} ${tile.size}`}
-        >
-          <motion.div
-            animate={{ y: [0, tile.floatY, 0] }}
-            transition={{ duration: tile.duration, repeat: Infinity, ease: "easeInOut" }}
-            className="overflow-hidden rounded-[16px] border-[5px] border-white bg-white shadow-[0_18px_40px_rgba(165,65,110,0.22)]"
-          >
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[11px] bg-[#fff6f9]">
-              <Image
-                src={tile.src}
-                alt={tile.alt}
-                fill
-                sizes="180px"
-                className="object-cover"
-                priority
-              />
-            </div>
-          </motion.div>
-        </motion.div>
-      ))}
-
       {/* Centerpiece Boutique Editorial Card (zero clipping, crisp Fraunces + soft glass frame) */}
       <motion.div
         style={{ y: cardY }}
@@ -144,8 +75,33 @@ export function HeroBanner() {
           className="absolute inset-0 -rotate-2 rounded-[26px] bg-white/50 shadow-[0_16px_40px_rgba(190,65,120,0.14)] backdrop-blur-xs"
         />
 
+        {/* Decorative Vector Satin Ribbon Bow perched on top-right corner */}
+        <motion.img
+          src="/brand/hero-satin-bow.svg"
+          alt=""
+          aria-hidden="true"
+          animate={{ rotate: [10, 14, 10], y: [0, -3, 0] }}
+          transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute -top-8 -right-6 z-30 w-24 drop-shadow-[0_10px_20px_rgba(190,65,120,0.2)] select-none sm:-top-11 sm:-right-10 sm:w-32"
+        />
+
         {/* Main Cream Cardstock Panel */}
         <div className="relative overflow-hidden rounded-[26px] border border-white/90 bg-gradient-to-b from-[#fffdfa] to-[#fff5f8] px-6 py-10 text-center shadow-[0_24px_60px_rgba(180,60,115,0.2)] sm:px-12 sm:py-12">
+          {/* Official Brand Emblem Badge */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+            className="mx-auto mb-3 flex size-16 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-[#f1f1c2] shadow-[0_8px_20px_rgba(190,65,120,0.16)] sm:size-[72px]"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/logo-cream.svg?v=2"
+              alt="Whimsy.KE logo"
+              className="size-full object-cover"
+            />
+          </motion.div>
+
           {/* Delicate Top Pink Eyebrow Pill */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}

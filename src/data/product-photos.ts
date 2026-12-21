@@ -1,7 +1,9 @@
 /**
- * Complete photographic mapping for all 30 product illustrations.
- * Primary studio shots (`public/products/*.png`) + bespoke Nano Banana
- * alternate lifestyle hover shots (`public/products/hover-*.jpg`).
+ * Complete photographic + bespoke SVG mapping for all 30 product kinds.
+ * - 17 studio photos (`public/products/*.png` + `ceramic-mug.jpg` + `ceramic-plate.jpg`)
+ * - 13 bespoke studio SVGs (`public/products/*.svg`)
+ * - 10 Nano Banana alternate hover lifestyle photos (`public/products/hover-*.jpg`)
+ * - 5 bespoke alternate hover SVGs (`public/products/hover-*.svg`)
  */
 
 export interface PhotoConfig {
@@ -14,7 +16,7 @@ export interface PhotoConfig {
 }
 
 export const PRODUCT_PHOTOS: Record<string, PhotoConfig> = {
-  // Direct Studio Photography + bespoke Nano Banana hover-swap lifestyle shots
+  // 15 Original Studio Photos + dedicated hover-swap scenes
   "shoulder-bag": {
     src: "/products/shoulder-bag.png",
     hoverSrc: "/products/hover-shoulder-bag.jpg",
@@ -47,8 +49,8 @@ export const PRODUCT_PHOTOS: Record<string, PhotoConfig> = {
   },
   "colouring-book": {
     src: "/products/colouring-book.png",
-    hoverSrc: "/products/hover-journal.jpg",
-    hoverObjectPosition: "center 35%",
+    hoverSrc: "/products/hover-colouring-book.svg",
+    hoverObjectPosition: "center center",
   },
   "makeup-pouch": {
     src: "/products/makeup-pouch.png",
@@ -57,7 +59,7 @@ export const PRODUCT_PHOTOS: Record<string, PhotoConfig> = {
   },
   "bead-kit": {
     src: "/products/bead-kit.png",
-    hoverSrc: "/products/hover-charm-pouch.jpg",
+    hoverSrc: "/products/hover-bead-kit.svg",
     hoverObjectPosition: "center center",
   },
   "pink-tote": {
@@ -67,7 +69,7 @@ export const PRODUCT_PHOTOS: Record<string, PhotoConfig> = {
   },
   "lunch-box": {
     src: "/products/lunch-box.png",
-    hoverSrc: "/products/hover-cereal-bowl.jpg",
+    hoverSrc: "/products/hover-lunch-box.svg",
     hoverObjectPosition: "center center",
   },
   "tea-set": {
@@ -77,8 +79,8 @@ export const PRODUCT_PHOTOS: Record<string, PhotoConfig> = {
   },
   "trinket-tray": {
     src: "/products/trinket-tray.png",
-    hoverSrc: "/products/hover-candle-jar.jpg",
-    hoverObjectPosition: "center 40%",
+    hoverSrc: "/products/hover-trinket-tray.svg",
+    hoverObjectPosition: "center center",
   },
   "wall-frame": {
     src: "/products/wall-frame.png",
@@ -87,11 +89,11 @@ export const PRODUCT_PHOTOS: Record<string, PhotoConfig> = {
   },
   "bedsheet-set": {
     src: "/products/bedsheet-set.png",
-    hoverSrc: "/products/hover-wall-frame.jpg",
-    hoverObjectPosition: "center 45%",
+    hoverSrc: "/products/hover-bedsheet-set.svg",
+    hoverObjectPosition: "center center",
   },
 
-  // Companion Product Kinds (also paired with bespoke Nano Banana hover shots)
+  // 2 Dedicated Nano Banana Studio Photos
   "ceramic-plate": {
     src: "/products/ceramic-plate.jpg",
     objectPosition: "center center",
@@ -104,90 +106,70 @@ export const PRODUCT_PHOTOS: Record<string, PhotoConfig> = {
     hoverSrc: "/products/hover-tea-set.jpg",
     hoverObjectPosition: "center center",
   },
+
+  // 13 Dedicated Bespoke Studio SVGs (zero reused crops!)
   "water-bottle": {
-    src: "/products/lunch-box.png",
-    objectPosition: "80% 50%",
-    scale: "scale-110",
+    src: "/products/water-bottle.svg",
     hoverSrc: "/products/hover-mini-tote.jpg",
     hoverObjectPosition: "center center",
   },
   "house-shoes": {
-    src: "/products/bedsheet-set.png",
-    objectPosition: "50% 85%",
-    hoverSrc: "/products/hover-wall-frame.jpg",
+    src: "/products/house-shoes.svg",
+    hoverSrc: "/products/hover-bedsheet-set.svg",
     hoverObjectPosition: "center center",
   },
   "phone-case": {
-    src: "/products/charm-pouch.png",
-    objectPosition: "45% 50%",
-    scale: "scale-105",
+    src: "/products/phone-case.svg",
     hoverSrc: "/products/hover-shoulder-bag.jpg",
     hoverObjectPosition: "center center",
   },
   "gift-bundle": {
-    src: "/products/tea-set.png",
-    objectPosition: "center 45%",
+    src: "/products/gift-bundle.svg",
     hoverSrc: "/products/hover-tea-set.jpg",
     hoverObjectPosition: "center center",
   },
   "hair-clips": {
-    src: "/products/trinket-tray.png",
-    objectPosition: "center 40%",
-    scale: "scale-115",
-    hoverSrc: "/products/hover-makeup-pouch.jpg",
+    src: "/products/hair-clips.svg",
+    hoverSrc: "/products/hover-trinket-tray.svg",
     hoverObjectPosition: "center center",
   },
   "desk-organiser": {
-    src: "/products/journal.png",
-    objectPosition: "55% 35%",
-    scale: "scale-110",
+    src: "/products/desk-organiser.svg",
     hoverSrc: "/products/hover-journal.jpg",
     hoverObjectPosition: "center center",
   },
   "sticker-sheet": {
-    src: "/products/paper-goods-category.jpg",
-    objectPosition: "center center",
-    hoverSrc: "/products/hover-journal.jpg",
+    src: "/products/sticker-sheet.svg",
+    hoverSrc: "/products/hover-colouring-book.svg",
     hoverObjectPosition: "center center",
   },
   "fluffy-cushion": {
-    src: "/products/bedsheet-set.png",
-    objectPosition: "center 25%",
-    scale: "scale-120",
-    hoverSrc: "/products/hover-candle-jar.jpg",
+    src: "/products/fluffy-cushion.svg",
+    hoverSrc: "/products/hover-bedsheet-set.svg",
     hoverObjectPosition: "center center",
   },
   "throw-blanket": {
-    src: "/products/bedsheet-set.png",
-    objectPosition: "center 75%",
-    scale: "scale-115",
+    src: "/products/throw-blanket.svg",
     hoverSrc: "/products/hover-candle-jar.jpg",
-    hoverObjectPosition: "center 35%",
+    hoverObjectPosition: "center center",
   },
   "mini-mirror": {
-    src: "/products/trinket-tray.png",
-    objectPosition: "45% 45%",
-    scale: "scale-120",
+    src: "/products/mini-mirror.svg",
     hoverSrc: "/products/hover-makeup-pouch.jpg",
     hoverObjectPosition: "center center",
   },
   "washi-tape": {
-    src: "/products/paper-goods-category.jpg",
-    objectPosition: "60% 65%",
-    scale: "scale-115",
+    src: "/products/washi-tape.svg",
     hoverSrc: "/products/hover-journal.jpg",
-    hoverObjectPosition: "center 60%",
+    hoverObjectPosition: "center center",
   },
   "gel-pens": {
-    src: "/products/paper-goods-category.jpg",
-    objectPosition: "30% 40%",
-    scale: "scale-115",
+    src: "/products/gel-pens.svg",
     hoverSrc: "/products/hover-journal.jpg",
-    hoverObjectPosition: "center 30%",
+    hoverObjectPosition: "center center",
   },
   "mug-journal-set": {
-    src: "/products/journal.png",
-    objectPosition: "center center",
+    src: "/products/mug-journal-set.svg",
     hoverSrc: "/products/hover-tea-set.jpg",
     hoverObjectPosition: "center center",
   },

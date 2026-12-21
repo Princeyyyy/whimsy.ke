@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { ChevronDown, MessageCircle, Share2 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { useShopStore } from "@/features/cart/store";
+import { WhimsyLogo } from "@/components/shared/whimsy-logo";
 import { cn } from "@/lib/utils";
 
 function InstagramGlyph({ className }: { className?: string }) {
@@ -63,7 +64,7 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Column 1: Our Story */}
           <div className="space-y-4 lg:col-span-3">
-            <h2 className="font-display text-[19px] font-medium text-white">Our Story</h2>
+            <WhimsyLogo color="white" size="sm" />
             <p className="text-[14px] leading-relaxed text-white">
               Thoughtful lifestyle essentials for your one-of-a-kind space in Nairobi.
             </p>

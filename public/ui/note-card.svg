@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- note-card.svg | Whimsy.KE -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+<defs></defs>
+<path d="M48 8C76 6 90 26 86 50S70 88 46 86S8 72 10 48S22 10 48 8Z" fill="#fbd4e5" opacity=".6"/><rect x="23" y="18" width="46" height="58" rx="4" transform="rotate(-7 46 47)" fill="#fffdfa" stroke="#141115" stroke-width="1.6" stroke-opacity="0.85" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 35q4-5 8 0t8 0t9-2M35 46q5-4 10 0t10-1M36 57h15" fill="none" stroke="#141115" stroke-width="1.6" stroke-opacity="0.85" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(56 64) scale(0.75)" d="M0 9C-13 0-12-11-5-11C-2-11 0-8 0-6C0-8 2-11 5-11C12-11 13 0 0 9Z" fill="#f472aa" /><path d="M80 26L65 62L62 71L69 65L85 29Z" fill="#f7a9c8" stroke="#141115" stroke-width="1.6" stroke-opacity="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

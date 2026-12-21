@@ -28,9 +28,17 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   icons: {
-    icon: "/brand/whimsy-favicon.jpg",
-    apple: "/brand/whimsy-favicon.jpg",
-    shortcut: "/brand/whimsy-favicon.jpg",
+    icon: [
+      { url: "/brand/logo-cream.svg?v=2", type: "image/svg+xml" },
+      {
+        url: "/brand/logo-espresso.svg?v=2",
+        type: "image/svg+xml",
+        media: "(prefers-color-scheme: dark)",
+      },
+      { url: "/brand/whimsy-favicon.jpg?v=2", type: "image/jpeg" },
+    ],
+    apple: "/brand/logo-cream.svg?v=2",
+    shortcut: "/brand/logo-cream.svg?v=2",
   },
   robots: env.ALLOW_INDEXING
     ? { index: true, follow: true }

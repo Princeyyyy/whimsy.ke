@@ -9,8 +9,8 @@ export const size = {
 export const contentType = "image/png";
 
 export default function Icon() {
-  const buffer = readFileSync(path.join(process.cwd(), "public", "brand", "whimsy-favicon.jpg"));
-  const dataUrl = `data:image/jpeg;base64,${buffer.toString("base64")}`;
+  const svg = readFileSync(path.join(process.cwd(), "public", "brand", "logo-cream.svg"));
+  const dataUrl = `data:image/svg+xml;base64,${svg.toString("base64")}`;
 
   return new ImageResponse(
     <div
@@ -18,11 +18,13 @@ export default function Icon() {
         width: "100%",
         height: "100%",
         display: "flex",
-        background: "#ec75a7",
+        alignItems: "center",
+        justifyContent: "center",
+        background: "#f1f1c2",
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={dataUrl} alt="Whimsy.KE" width={64} height={64} style={{ objectFit: "cover" }} />
+      <img src={dataUrl} alt="Whimsy.KE" width={64} height={64} />
     </div>,
     { ...size },
   );

@@ -12,7 +12,17 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#EC75A7",
     icons: [
       {
-        src: "/brand/whimsy-favicon.jpg",
+        src: "/brand/logo-cream.svg?v=2",
+        sizes: "any",
+        type: "image/svg+xml",
+      },
+      {
+        src: "/brand/logo-espresso.svg?v=2",
+        sizes: "any",
+        type: "image/svg+xml",
+      },
+      {
+        src: "/brand/whimsy-favicon.jpg?v=2",
         sizes: "512x512",
         type: "image/jpeg",
       },

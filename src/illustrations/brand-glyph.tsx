@@ -30,47 +30,13 @@ export function BrandGlyph({ mood = "happy", size = "md", className }: BrandGlyp
       <span
         aria-hidden="true"
         className={cn(
-          "inline-flex shrink-0 items-center justify-center select-none",
+          "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[14px] border border-[#ede8ea] bg-[#f1f1c2] shadow-xs select-none",
           sizeClasses[size],
           className,
         )}
       >
-        <svg
-          viewBox="0 0 48 48"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="size-full drop-shadow-xs"
-        >
-          {/* Outer Rounded Tile */}
-          <rect width="48" height="48" rx="14" fill="#352438" />
-
-          {/* Delicate Hairline Inner Inset Ring */}
-          <rect
-            x="3"
-            y="3"
-            width="42"
-            height="42"
-            rx="11"
-            stroke="white"
-            strokeOpacity="0.15"
-            strokeWidth="1"
-          />
-
-          {/* Centered Modern Geometric Monogram "W" */}
-          <path
-            d="M12 17L17.5 35L24 22L30.5 35L36 17"
-            stroke="#F8F4F2"
-            strokeWidth="3.25"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-
-          {/* Pink Love Heart Accent */}
-          <path
-            d="M24 17.75C24 17.75 20.1 15.05 20.1 12.65C20.1 11.3 21.15 10.25 22.4 10.25C23.15 10.25 23.75 10.65 24 11.25C24.25 10.65 24.85 10.25 25.6 10.25C26.85 10.25 27.9 11.3 27.9 12.65C27.9 15.05 24 17.75 24 17.75Z"
-            fill="#FF7AA8"
-          />
-        </svg>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/logo-cream.svg?v=2" alt="" className="size-full object-cover" />
       </span>
     );
   }

@@ -98,7 +98,8 @@ export function SearchOverlay() {
 
           <Command.List className="max-h-[60dvh] space-y-4 overflow-y-auto px-4 py-3.5 sm:px-5">
             <Command.Empty className="rounded-card border-plum/25 shadow-sticker my-2 flex flex-col items-center border bg-white px-4 py-8 text-center">
-              <BrandGlyph mood="confused" size="sm" animated={false} className="mb-2 size-12" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/ui/empty-search.svg" alt="" className="mb-2 size-28 object-contain" />
               <p className="font-display text-plum text-base font-bold">
                 No matching products found.
               </p>

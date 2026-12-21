@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- easy-returns.svg | Whimsy.KE -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+<defs></defs>
+<path d="M48 8C76 6 90 26 86 50S70 88 46 86S8 72 10 48S22 10 48 8Z" fill="#fbd4e5" opacity=".6"/><path d="M30 40H66V70H30Z" fill="#fffdfa" stroke="#141115" stroke-width="1.6" stroke-opacity="0.85" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 40L36 32H60L66 40M48 40V52" fill="none" stroke="#141115" stroke-width="1.6" stroke-opacity="0.85" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(48 62) scale(0.65)" d="M0 9C-13 0-12-11-5-11C-2-11 0-8 0-6C0-8 2-11 5-11C12-11 13 0 0 9Z" fill="#f472aa" /><path d="M76 38A32 32 0 0 0 24 26M20 58A32 32 0 0 0 72 70" fill="none" stroke="#ec75a7" stroke-width="3" stroke-linecap="round"/><path d="M23 15L23 28L36 27M73 81L73 69L60 70" fill="none" stroke="#ec75a7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

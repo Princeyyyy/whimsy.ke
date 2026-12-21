@@ -250,7 +250,8 @@ export function CheckoutView() {
       <div className="mx-auto max-w-xl px-4 py-16 text-center sm:px-6">
         <div className="rounded-feature border-line-strong shadow-sticker-plum-lg space-y-5 border bg-white p-8">
           <div className="mx-auto flex justify-center">
-            <BrandGlyph mood="waving" size="xl" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/ui/checkout-gift-prompt.svg" alt="" className="h-36 w-auto object-contain" />
           </div>
           <Badge variant="new" className="mx-auto">
             Safaricom M-Pesa STK Push Sent{" "}
@@ -370,7 +371,8 @@ export function CheckoutView() {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center sm:px-6">
         <div className="rounded-feature border-line-strong shadow-sticker space-y-4 border bg-white p-8">
-          <BrandGlyph mood="sleepy" size="lg" className="mx-auto" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/ui/empty-bag.svg" alt="" className="mx-auto size-32 object-contain" />
           <h1 className="font-display text-plum text-h2 font-bold">{copy.cart.emptyTitle}</h1>
           <p className="text-soft-plum text-small">
             Select items from our collection before proceeding to checkout.

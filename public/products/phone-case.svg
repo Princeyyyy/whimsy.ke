@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- phone-case.svg | Whimsy.KE -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+<defs><radialGradient id="pc-bg" cx=".4" cy=".32" r=".85"><stop offset="0" stop-color="#fffdfa"/><stop offset="1" stop-color="#fbd4e5"/></radialGradient><radialGradient id="pc-sh"><stop offset="0" stop-color="#6b3a50" stop-opacity=".26"/><stop offset="1" stop-color="#6b3a50" stop-opacity="0"/></radialGradient><linearGradient id="pc-a" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#fbd4e5"/><stop offset="0.50" stop-color="#f7bcd3"/><stop offset="1.00" stop-color="#eea6c2"/></linearGradient></defs>
+<rect width="400" height="500" fill="url(#pc-bg)"/>
+<ellipse cx="206" cy="428" rx="105" ry="14" fill="url(#pc-sh)"/>
+<g transform="rotate(7 200 255)"><rect x="126" y="98" width="148" height="308" rx="34" fill="url(#pc-a)" stroke="#141115" stroke-width="1.4" stroke-opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="133" y="105" width="134" height="294" rx="28" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M145 130Q140 117 153 118Q158 108 170 115Q181 108 190 118Q204 114 205 128Q216 134 209 147Q218 158 207 167Q212 182 197 183Q192 195 179 189Q169 197 160 188Q146 193 144 180Q132 174 140 162Q132 151 142 143Q136 134 145 130Z" fill="#fffdfa" stroke="#141115" stroke-width="1.4" stroke-opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#4a3d46" stroke="#c9a86a" stroke-width="3"><circle cx="162" cy="137" r="14"/><circle cx="162" cy="170" r="14"/><circle cx="190" cy="153" r="11"/></g>
+<g fill="#fff" opacity=".7"><circle cx="158" cy="133" r="4"/><circle cx="158" cy="166" r="4"/><circle cx="187" cy="150" r="3"/></g></g>
+<path d="M254 366C310 350 318 388 298 404" fill="none" stroke="#c9a86a" stroke-width="2" stroke-dasharray=".1 5" stroke-linecap="round"/>
+<circle cx="297" cy="404" r="5" fill="none" stroke="#c9a86a" stroke-width="2"/>
+<path transform="translate(294 428) scale(1.5)" d="M0 9C-13 0-12-11-5-11C-2-11 0-8 0-6C0-8 2-11 5-11C12-11 13 0 0 9Z" fill="#fffdfa" stroke="#c9a86a" stroke-width="1.6"/><path transform="translate(294 427) scale(0.6)" d="M0 9C-13 0-12-11-5-11C-2-11 0-8 0-6C0-8 2-11 5-11C12-11 13 0 0 9Z" fill="#c9a86a" /><path d="M310 140Q311.8 148.2 320 150Q311.8 151.8 310 160Q308.2 151.8 300 150Q308.2 148.2 310 140Z" fill="#fff"/>
+</svg>

@@ -87,6 +87,8 @@ export function ProductIllustration({
     : (photoConfig?.objectPosition ?? "center center");
 
   const showHoverImage = enableHoverSwap && view === "main" && Boolean(photoConfig?.hoverSrc);
+  const primaryIsSvg = photoSrc.endsWith(".svg");
+  const hoverIsSvg = Boolean(photoConfig?.hoverSrc?.endsWith(".svg"));
 
   return (
     <div
@@ -96,11 +98,12 @@ export function ProductIllustration({
         className,
       )}
     >
-      {/* Primary studio image */}
+      {/* Primary studio image or SVG */}
       <Image
         src={photoSrc}
         alt={alt}
         fill
+        unoptimized={primaryIsSvg}
         sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 90vw"
         style={{ objectPosition }}
         className={cn(
@@ -111,12 +114,13 @@ export function ProductIllustration({
         )}
       />
 
-      {/* Secondary alternate image revealed smoothly on hover (Rottique-style!) */}
+      {/* Secondary alternate image or SVG revealed smoothly on hover */}
       {showHoverImage && photoConfig?.hoverSrc && (
         <Image
           src={photoConfig.hoverSrc}
           alt={`${alt} — alternate view`}
           fill
+          unoptimized={hoverIsSvg}
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 90vw"
           style={{ objectPosition: photoConfig.hoverObjectPosition ?? "center center" }}
           className={cn(

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- empty-wishlist.svg | Whimsy.KE -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+<defs><radialGradient id="ew-sh"><stop offset="0" stop-color="#6b3a50" stop-opacity=".22"/><stop offset="1" stop-color="#6b3a50" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="110" cy="196" rx="90" ry="11" fill="url(#ew-sh)"/><path d="M36 112L110 58L184 112Z" fill="#f6ede4" stroke="#141115" stroke-width="1.4" stroke-opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 118V92H170V118L110 150Z" fill="#fff" stroke="#141115" stroke-width="1.4" stroke-opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36 112L110 156L184 112V184Q184 192 176 192H44Q36 192 36 184Z" fill="#fffdfa" stroke="#141115" stroke-width="1.4" stroke-opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 188L94 148M181 188L126 148" fill="none" stroke="#141115" stroke-width="1.2" stroke-opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(110 52) scale(2.4)" d="M0 9C-13 0-12-11-5-11C-2-11 0-8 0-6C0-8 2-11 5-11C12-11 13 0 0 9Z" fill="#f7a9c8" stroke="#141115" stroke-width="0.55" stroke-opacity="0.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M164 38Q165.8 46.2 174 48Q165.8 49.8 164 58Q162.2 49.8 154 48Q162.2 46.2 164 38Z" fill="#c9a86a"/><path d="M54 63Q55.26 68.74 61 70Q55.26 71.26 54 77Q52.74 71.26 47 70Q52.74 68.74 54 63Z" fill="#f472aa"/>
+</svg>

@@ -534,6 +534,49 @@ export function HomeShowcase() {
         </div>
       </section>
 
+      {/* 11. WHIMSY PROMISE TRUST STRIP (bespoke SVG spot illustrations) */}
+      <section aria-label="Our promises" className="mt-16 lg:mt-24">
+        <div className="rottique-container">
+          <ScrollReveal>
+            <div className="grid grid-cols-2 gap-4 rounded-[16px] bg-[#fff6f9] p-6 sm:p-8 lg:grid-cols-4 lg:gap-8">
+              {[
+                {
+                  icon: "/ui/delivery-rider.svg",
+                  title: "Same-Day Nairobi",
+                  sub: "Fast rider dispatch before 2 PM & 1–2 day Kenya courier",
+                },
+                {
+                  icon: "/ui/safe-wrap.svg",
+                  title: "Safe Ceramic Wrap",
+                  sub: "Protective honeycomb packing for every stoneware piece",
+                },
+                {
+                  icon: "/ui/note-card.svg",
+                  title: "Handwritten Note",
+                  sub: "Complimentary letterpress card & pastel tissue option",
+                },
+                {
+                  icon: "/ui/easy-returns.svg",
+                  title: "14-Day Easy Returns",
+                  sub: "Hassle-free exchanges & WhatsApp customer care",
+                },
+              ].map((item) => (
+                <div key={item.title} className="flex flex-col items-center gap-2.5 text-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={item.icon} alt="" className="size-16 object-contain sm:size-[72px]" />
+                  <h3 className="font-display text-[17px] font-medium text-[#141115]">
+                    {item.title}
+                  </h3>
+                  <p className="max-w-[200px] text-[13px] leading-relaxed text-[#594e5c]">
+                    {item.sub}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
       {/* SLEEK RIGHT-EDGE "10% OFF" VERTICAL TAB (non-intrusive!) */}
       {tabVisible && (
         <div className="fixed top-1/2 right-0 z-20 hidden -translate-y-1/2 flex-col items-center overflow-hidden rounded-l-[10px] bg-[#ec75a7] text-white shadow-[0_6px_22px_rgba(236,117,167,0.35)] md:flex">

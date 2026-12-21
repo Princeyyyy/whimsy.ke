@@ -5,7 +5,6 @@ import Link from "next/link";
 import { copy } from "@/config/i18n";
 import { getProductsBySlugs } from "@/lib/repositories";
 import { useHydrated, useShopStore } from "@/features/cart/store";
-import { BrandGlyph } from "@/illustrations/brand-glyph";
 import { ScallopDivider } from "@/illustrations/scallop-divider";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -35,7 +34,8 @@ export function WishlistView() {
       <div className="mx-auto mt-8 max-w-(--spacing-container) px-4 sm:px-6">
         {wishedProducts.length === 0 ? (
           <div className="rounded-feature border-line-strong shadow-sticker flex flex-col items-center border bg-white px-6 py-16 text-center">
-            <BrandGlyph mood="sleepy" size="xl" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/ui/empty-wishlist.svg" alt="" className="size-36 object-contain" />
             <h2 className="font-display text-plum text-h2 mt-4 font-bold">
               {copy.wishlist.emptyTitle}
             </h2>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- delivery-rider.svg | Whimsy.KE -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+<defs></defs>
+<path d="M48 8C76 6 90 26 86 50S70 88 46 86S8 72 10 48S22 10 48 8Z" fill="#fbd4e5" opacity=".6"/><g fill="#fffdfa" stroke="#141115" stroke-width="1.6" stroke-opacity="0.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="27" cy="72" r="10"/><circle cx="72" cy="72" r="10"/><rect x="11" y="38" width="24" height="21" rx="3" fill="#f7a9c8"/><path d="M25 70Q25 59 36 59H52L63 46L72 72" fill="none"/><path d="M38 59Q40 48 50 48L56 36L47 36L51 29Q62 30 64 36L69 46H58L52 59Z" fill="#f472aa"/><circle cx="55" cy="21" r="9"/><path d="M63 46L68 38H76" fill="none"/></g><path transform="translate(23 49) scale(0.5)" d="M0 9C-13 0-12-11-5-11C-2-11 0-8 0-6C0-8 2-11 5-11C12-11 13 0 0 9Z" fill="#fffdfa" /><path d="M5 66h9M7 76h8" fill="none" stroke="#141115" stroke-width="1.6" stroke-opacity="0.85" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

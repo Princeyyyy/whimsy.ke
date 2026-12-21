@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- hover-bedsheet-set.svg | Whimsy.KE -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+<defs><radialGradient id="hbs-bg" cx=".4" cy=".32" r=".85"><stop offset="0" stop-color="#fffdfa"/><stop offset="1" stop-color="#fff1e8"/></radialGradient><radialGradient id="hbs-sh"><stop offset="0" stop-color="#6b3a50" stop-opacity=".26"/><stop offset="1" stop-color="#6b3a50" stop-opacity="0"/></radialGradient><pattern id="hbs-p" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><rect width="34" height="34" fill="#fffdfa"/><path transform="translate(9 10) scale(0.45)" d="M0 9C-13 0-12-11-5-11C-2-11 0-8 0-6C0-8 2-11 5-11C12-11 13 0 0 9Z" fill="#f594b9" /><path transform="translate(26 27) scale(0.45)" d="M0 9C-13 0-12-11-5-11C-2-11 0-8 0-6C0-8 2-11 5-11C12-11 13 0 0 9Z" fill="#f594b9" /></pattern><linearGradient id="hbs-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#fffdfa"/><stop offset="1.00" stop-color="#fbd4e5"/></linearGradient><linearGradient id="hbs-l" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#fdf67c"/><stop offset="1.00" stop-color="#fffdfa"/></linearGradient></defs>
+<rect width="400" height="500" fill="url(#hbs-bg)"/>
+<ellipse cx="200" cy="455" rx="190" ry="16" fill="url(#hbs-sh)"/>
+<path d="M190 0H330L150 330H40Z" fill="url(#hbs-l)" opacity=".28"/>
+<rect x="30" y="70" width="340" height="180" rx="34" fill="#d9be9f" stroke="#141115" stroke-width="1.4" stroke-opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M62 178C52 112 90 104 140 116S200 112 194 160S178 204 128 198S66 208 62 178Z" fill="#fffdfa" stroke="#141115" stroke-width="1.4" stroke-opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M208 170C202 112 240 108 286 118S348 108 340 164S322 210 274 200S214 210 208 170Z" fill="url(#hbs-p)" stroke="#141115" stroke-width="1.4" stroke-opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28 222Q200 180 372 222L388 438Q200 468 12 438Z" fill="url(#hbs-p)" stroke="#141115" stroke-width="1.4" stroke-opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22 268Q120 232 210 260T380 254L392 440Q200 470 8 440Z" fill="url(#hbs-d)" stroke="#141115" stroke-width="1.4" stroke-opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22 268Q120 232 210 260T380 254L382 296Q290 276 212 302T20 312Z" fill="url(#hbs-p)" stroke="#141115" stroke-width="1.4" stroke-opacity="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 307Q122 274 212 296T381 291" fill="none" stroke="#f472aa" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>
+<path d="M70 356q42 22 34 74M226 344q-20 40 8 94M318 334q30 34 18 90" fill="none" stroke="#c98d9d" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/><path d="M318 44Q320.52 55.48 332 58Q320.52 60.52 318 72Q315.48 60.52 304 58Q315.48 55.48 318 44Z" fill="#fff"/>
+</svg>

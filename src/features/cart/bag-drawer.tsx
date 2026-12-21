@@ -15,7 +15,6 @@ import {
   useShopStore,
   type CartItem,
 } from "@/features/cart/store";
-import { BrandGlyph } from "@/illustrations/brand-glyph";
 import { ProductIllustration } from "@/illustrations/product-illustrations";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/controls";
@@ -123,7 +122,8 @@ export function BagDrawer() {
           {/* Body */}
           {bagItems.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center px-6 py-12 text-center">
-              <BrandGlyph mood="sleepy" size="lg" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/ui/empty-bag.svg" alt="" className="size-36 object-contain" />
               <h3 className="font-display text-plum text-h3 mt-4 font-bold">
                 {copy.cart.emptyTitle}
               </h3>

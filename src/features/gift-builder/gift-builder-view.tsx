@@ -12,7 +12,7 @@ import { BrandGlyph } from "@/illustrations/brand-glyph";
 import { ProductIllustration } from "@/illustrations/product-illustrations";
 import { ScallopDivider } from "@/illustrations/scallop-divider";
 import { Button } from "@/components/ui/button";
-import { Badge, Chip } from "@/components/ui/badge";
+import { Badge } from "@/components/ui/badge";
 import { HangTagPrice } from "@/components/ui/hang-tag-price";
 import { Label, Textarea } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -120,17 +120,48 @@ export function GiftBuilderView() {
       <ScallopDivider fill="cream" />
 
       <div className="mx-auto mt-6 max-w-(--spacing-container) px-4 sm:px-6">
-        {/* Step Switcher Pills */}
-        <div className="mb-8 flex flex-wrap items-center gap-2.5">
-          <Chip selected={step === 1} onClick={() => setStep(1)}>
-            1. Choose a Vessel ({selectedVessel.name})
-          </Chip>
-          <Chip selected={step === 2} onClick={() => setStep(2)}>
-            2. Add 1–2 Companion Essentials ({selectedExtras.length}/2 selected)
-          </Chip>
-          <Chip selected={step === 3} onClick={() => setStep(3)}>
-            3. Pick Wrapping & Note Card
-          </Chip>
+        {/* Step Switcher Cards with bespoke SVG spot icons */}
+        <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {[
+            {
+              num: 1 as const,
+              icon: "/ui/gift-step-vessel.svg",
+              title: "1. Choose a Vessel",
+              sub: selectedVessel.name,
+            },
+            {
+              num: 2 as const,
+              icon: "/ui/gift-step-extras.svg",
+              title: "2. Add Essentials",
+              sub: `${selectedExtras.length}/2 selected`,
+            },
+            {
+              num: 3 as const,
+              icon: "/ui/gift-step-wrap.svg",
+              title: "3. Wrap & Note Card",
+              sub: selectedWrap.name.split("+")[0]!.trim(),
+            },
+          ].map((s) => (
+            <button
+              key={s.num}
+              type="button"
+              onClick={() => setStep(s.num)}
+              aria-pressed={step === s.num}
+              className={cn(
+                "flex cursor-pointer items-center gap-3 rounded-[14px] border p-3.5 text-left transition-all",
+                step === s.num
+                  ? "border-[#f472aa] bg-[#fff6f9] shadow-[0_6px_18px_rgba(244,114,170,0.14)]"
+                  : "border-[#ede8ea] bg-white hover:border-[#f472aa]/60",
+              )}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={s.icon} alt="" className="size-12 shrink-0 object-contain" />
+              <div className="min-w-0">
+                <p className="text-[13.5px] font-semibold text-[#141115]">{s.title}</p>
+                <p className="truncate text-[12px] text-[#594e5c]">{s.sub}</p>
+              </div>
+            </button>
+          ))}
         </div>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
