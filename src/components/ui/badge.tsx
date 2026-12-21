@@ -3,17 +3,17 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "font-display inline-flex items-center gap-1.5 rounded-pill border border-transparent px-2.5 py-1 text-caption font-medium tracking-wide transition-colors",
+  "font-sans inline-flex items-center gap-1 rounded-full border border-transparent px-2.5 py-[3px] text-[11.5px] leading-tight font-semibold tracking-normal transition-colors",
   {
     variants: {
       variant: {
-        new: "bg-mint text-mint-deep",
-        bestseller: "bg-butter text-plum",
-        sale: "bg-blush text-bubblegum-deep",
-        lowStock: "bg-error-bg text-error",
-        soldOut: "bg-cream-subtle text-soft-plum",
-        lavender: "bg-lavender text-plum",
-        outline: "border-line-strong bg-white text-plum",
+        new: "bg-[#fdf67c] text-[#202020]",
+        bestseller: "bg-[#fdf67c] text-[#202020]",
+        sale: "bg-[#f982b3] text-white",
+        lowStock: "bg-[#fdf67c] text-[#202020]",
+        soldOut: "bg-[#666666] text-white",
+        lavender: "bg-[#fff0f6] text-[#c92d6f]",
+        outline: "border-line-strong bg-white text-[#202020]",
       },
     },
     defaultVariants: {
@@ -33,19 +33,16 @@ export interface ChipProps extends React.ButtonHTMLAttributes<HTMLButtonElement>
   count?: number;
 }
 
-/**
- * Interactive Filter / Variant Chip with 44px minimum touch target height
- */
 export function Chip({ selected = false, count, className, children, ...props }: ChipProps) {
   return (
     <button
       type="button"
       aria-pressed={selected}
       className={cn(
-        "font-display rounded-pill text-small inline-flex min-h-10 max-w-full items-center gap-2 border px-3.5 py-1.5 text-left font-medium transition-all duration-150 select-none sm:min-h-11 sm:px-4 sm:py-2",
+        "font-display inline-flex min-h-10 max-w-full cursor-pointer items-center gap-2 rounded-[30px] border px-4 py-1.5 text-left text-[14px] font-medium transition-all duration-150 select-none",
         selected
-          ? "border-plum bg-plum text-cream"
-          : "border-line-strong text-plum hover:border-plum bg-white",
+          ? "border-[#111111] bg-[#111111] text-white"
+          : "border-[#e5e5e5] bg-[#f5f5f5] text-[#111111] hover:border-[#111111]",
         className,
       )}
       {...props}
@@ -54,8 +51,8 @@ export function Chip({ selected = false, count, className, children, ...props }:
       {typeof count === "number" && (
         <span
           className={cn(
-            "rounded-pill px-2 py-0.5 text-xs",
-            selected ? "text-plum bg-cream" : "bg-blush/60 text-plum",
+            "rounded-full px-2 py-0.5 text-[11px]",
+            selected ? "bg-white text-[#111111]" : "bg-white text-[#555555]",
           )}
         >
           {count}

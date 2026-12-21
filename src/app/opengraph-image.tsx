@@ -18,8 +18,7 @@ export default function OpenGraphImage() {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: "#FFF8F2",
-        border: "16px solid #FFD9E8",
+        background: "linear-gradient(135deg, #ffe4ef 0%, #fbd4e5 55%, #f6bad4 100%)",
         padding: "60px",
       }}
     >
@@ -29,55 +28,55 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#FFFFFF",
-          border: "6px solid #4A3552",
-          borderRadius: "40px",
-          padding: "48px 72px",
-          boxShadow: "0 12px 0 #FFD9E8",
+          backgroundColor: "#FFFDFB",
+          borderRadius: "36px",
+          padding: "56px 84px",
+          boxShadow: "0 24px 60px rgba(200, 70, 125, 0.22)",
         }}
       >
         <div
           style={{
-            backgroundColor: "#F5E1A4",
-            border: "3px solid #4A3552",
+            backgroundColor: "#FFF0F6",
             borderRadius: "999px",
             padding: "8px 24px",
-            fontSize: 24,
-            fontWeight: 700,
-            color: "#4A3552",
-            marginBottom: "20px",
-          }}
-        >
-          Curated Lifestyle Goods · Nairobi, Kenya
-        </div>
-        <div
-          style={{
-            fontSize: 76,
-            fontWeight: 800,
-            color: "#4A3552",
-            lineHeight: 1.1,
-          }}
-        >
-          Whimsy.KE
-        </div>
-        <div
-          style={{
-            fontSize: 38,
+            fontSize: 22,
             fontWeight: 600,
-            color: "#C83E6B",
-            marginTop: "12px",
+            color: "#C92D6F",
+            marginBottom: "22px",
+          }}
+        >
+          Curated Lifestyle &amp; Gifts · Nairobi, Kenya
+        </div>
+        <div
+          style={{
+            fontSize: 82,
+            fontWeight: 700,
+            color: "#141115",
+            lineHeight: 1.05,
+            letterSpacing: "-0.02em",
+          }}
+        >
+          Whimsy.ke
+        </div>
+        <div
+          style={{
+            fontSize: 40,
+            fontWeight: 600,
+            fontStyle: "italic",
+            color: "#DF5390",
+            marginTop: "14px",
           }}
         >
           &ldquo;Little things, big smiles.&rdquo;
         </div>
         <div
           style={{
-            fontSize: 24,
-            color: "#7A6685",
-            marginTop: "20px",
+            fontSize: 22,
+            color: "#594E5C",
+            marginTop: "24px",
           }}
         >
-          Pastel Bags · Ceramic Tableware · Journals · Custom Gift Boxes
+          Pastel Bags · Ceramic Tableware · Stationery · Custom Gift Boxes
         </div>
       </div>
     </div>,

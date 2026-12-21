@@ -1,125 +1,119 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Hanken+Grotesk:wght@400..700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
-:root {
-  --font-bricolage:
-    "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-hanken:
-    "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
-
 @theme {
   /* ========================================================================
-   * COLOUR TOKENS (OKLCH) — "Soft Modern" palette
-   * Token names are kept from v1 so components stay stable; values are muted,
-   * desaturated and ink-led so the shop reads as an adult lifestyle brand.
+   * COLOUR TOKENS — Elevated Rottique-inspired Whimsy.KE palette
+   * Crisp white canvas, rich bubblegum pink bars/footer for cleaner contrast,
+   * soft blush panels (#FFF7FA), pastel yellow badges (#FDF67C).
    * ======================================================================== */
-  --color-cream: oklch(0.972 0.006 20); /* Bone paper — page background */
-  --color-cream-subtle: oklch(0.945 0.009 20); /* Recessed fill */
+  --color-cream: #ffffff;
+  --color-cream-subtle: #f6f4f5;
 
-  --color-blush: oklch(0.925 0.026 12); /* Petal — soft surfaces */
-  --color-blush-hover: oklch(0.9 0.036 12);
-  --color-blush-pressed: oklch(0.87 0.046 12);
+  --color-blush: #fff6f9;
+  --color-blush-hover: #fde8f0;
+  --color-blush-pressed: #fad4e3;
 
-  --color-bubblegum: oklch(0.82 0.065 8); /* Dusk rose — accent fill */
-  --color-bubblegum-hover: oklch(0.78 0.078 8);
-  --color-bubblegum-pressed: oklch(0.74 0.09 8);
-  --color-bubblegum-deep: oklch(0.5 0.12 8); /* Rose ink — accent text */
+  --color-bubblegum: #f472aa;
+  --color-bubblegum-hover: #ea5797;
+  --color-bubblegum-pressed: #dc3f84;
+  --color-bubblegum-deep: #be2669;
 
-  --color-lavender: oklch(0.91 0.028 300); /* Mist lilac */
-  --color-lavender-hover: oklch(0.88 0.04 300);
-  --color-lavender-pressed: oklch(0.85 0.05 300);
+  --color-pink-bar: #ec75a7;
+  --color-pink-accent: #f472aa;
+  --color-pink-star: #f26ba4;
+  --color-blush-panel: #fff6f9;
+  --color-badge-yellow: #fdf67c;
 
-  --color-mint: oklch(0.925 0.03 150); /* Sage */
-  --color-mint-hover: oklch(0.895 0.04 150);
-  --color-mint-deep: oklch(0.42 0.07 150);
+  --color-lavender: #fff0f6;
+  --color-lavender-hover: #fce1ed;
+  --color-lavender-pressed: #f9d1e3;
 
-  --color-butter: oklch(0.925 0.035 85); /* Oat */
-  --color-butter-hover: oklch(0.895 0.045 85);
+  --color-mint: #eefbf3;
+  --color-mint-hover: #dcf5e6;
+  --color-mint-deep: #166534;
 
-  --color-plum: oklch(0.24 0.03 320); /* Aubergine ink */
-  --color-plum-hover: oklch(0.32 0.035 320);
-  --color-soft-plum: oklch(0.5 0.03 320); /* Secondary text */
+  --color-butter: #fdf67c;
+  --color-butter-hover: #f6ee62;
 
-  --color-line: oklch(0.24 0.03 320 / 0.14); /* Hairline border */
-  --color-line-strong: oklch(0.24 0.03 320 / 0.32);
+  --color-plum: #141115;
+  --color-plum-hover: #2d2630;
+  --color-soft-plum: #594e5c;
 
-  --color-white: oklch(1 0 0);
-  --color-error: oklch(0.5 0.17 15);
-  --color-error-bg: oklch(0.95 0.025 15);
+  --color-line: #ede8ea;
+  --color-line-strong: #e2dade;
+
+  --color-white: #ffffff;
+  --color-error: #b91c4b;
+  --color-error-bg: #fff1f5;
 
   /* ========================================================================
-   * TYPOGRAPHY TOKENS
+   * TYPOGRAPHY TOKENS — Fraunces + Plus Jakarta Sans + Lobster Two
    * ======================================================================== */
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-lobster-two), Georgia, serif;
 
   --font-weight-medium: 500;
-  --font-weight-semibold: 550;
+  --font-weight-semibold: 600;
   --font-weight-bold: 600;
 
-  --text-display: clamp(2.5rem, 5vw + 1rem, 4.5rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.035em;
+  --text-display: clamp(2.35rem, 4vw + 0.5rem, 3.5rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.025em;
 
-  --text-h1: clamp(2rem, 3vw + 0.75rem, 3rem);
-  --text-h1--line-height: 1.08;
-  --text-h1--letter-spacing: -0.03em;
+  --text-h1: clamp(2rem, 2.5vw + 0.5rem, 2.75rem);
+  --text-h1--line-height: 1.12;
+  --text-h1--letter-spacing: -0.025em;
 
-  --text-h2: clamp(1.625rem, 2vw + 0.6rem, 2.25rem);
-  --text-h2--line-height: 1.15;
-  --text-h2--letter-spacing: -0.025em;
+  --text-h2: clamp(1.65rem, 2vw + 0.4rem, 2.3rem);
+  --text-h2--line-height: 1.16;
+  --text-h2--letter-spacing: -0.02em;
 
-  --text-h3: clamp(1.25rem, 1.2vw + 0.5rem, 1.5rem);
-  --text-h3--line-height: 1.25;
+  --text-h3: clamp(1.375rem, 1.2vw + 0.4rem, 1.85rem);
+  --text-h3--line-height: 1.22;
   --text-h3--letter-spacing: -0.015em;
 
   --text-h4: 1.0625rem;
   --text-h4--line-height: 1.35;
 
-  --text-body: 1rem;
-  --text-body--line-height: 1.6;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.7;
 
   --text-small: 0.875rem;
   --text-small--line-height: 1.5;
 
   --text-caption: 0.75rem;
-  --text-caption--line-height: 1.4;
+  --text-caption--line-height: 1.35;
 
   /* ========================================================================
-   * RADII & SOFT SHADOWS
+   * RADII & ELEVATION
    * ======================================================================== */
-  --radius-card: 1rem;
-  --radius-feature: 1.25rem;
-  --radius-sheet: 1.5rem;
-  --radius-tag: 0.5rem;
-  --radius-button: 0.75rem;
+  --radius-card: 12px;
+  --radius-feature: 16px;
+  --radius-sheet: 20px;
+  --radius-tag: 9999px;
+  --radius-button: 9999px;
   --radius-pill: 9999px;
 
-  --shadow-sticker:
-    0 1px 2px oklch(0.24 0.03 320 / 0.05), 0 8px 20px -10px oklch(0.24 0.03 320 / 0.14);
-  --shadow-sticker-hover:
-    0 2px 4px oklch(0.24 0.03 320 / 0.06), 0 14px 28px -12px oklch(0.24 0.03 320 / 0.22);
-  --shadow-sticker-plum:
-    0 1px 2px oklch(0.24 0.03 320 / 0.1), 0 6px 14px -6px oklch(0.24 0.03 320 / 0.28);
-  --shadow-sticker-plum-lg:
-    0 2px 4px oklch(0.24 0.03 320 / 0.08), 0 18px 36px -16px oklch(0.24 0.03 320 / 0.3);
-  --shadow-sticker-pressed: 0 1px 1px oklch(0.24 0.03 320 / 0.12);
-  --shadow-sticker-card:
-    0 1px 2px oklch(0.24 0.03 320 / 0.04), 0 10px 24px -14px oklch(0.24 0.03 320 / 0.16);
-  --shadow-sticker-card-hover:
-    0 2px 4px oklch(0.24 0.03 320 / 0.06), 0 18px 34px -16px oklch(0.24 0.03 320 / 0.26);
+  --shadow-sticker: 0 2px 8px rgba(20, 17, 21, 0.05);
+  --shadow-sticker-hover: 0 10px 26px rgba(244, 114, 170, 0.14);
+  --shadow-sticker-plum: 0 6px 20px rgba(20, 17, 21, 0.08);
+  --shadow-sticker-plum-lg: 0 18px 40px rgba(20, 17, 21, 0.1);
+  --shadow-sticker-pressed: 0 1px 3px rgba(20, 17, 21, 0.08);
+  --shadow-sticker-card: 0 0 0 transparent;
+  --shadow-sticker-card-hover: 0 12px 28px rgba(244, 114, 170, 0.12);
+  --shadow-review: 0 12px 32px -12px rgba(244, 114, 170, 0.2), 0 2px 10px rgba(20, 17, 21, 0.04);
 
   /* ========================================================================
-   * SPACING, LAYOUT & MOTION TOKENS
+   * SPACING, LAYOUT & MOTION
    * ======================================================================== */
-  --spacing-container: 76rem;
+  --spacing-container: 1410px;
   --ease-sticker: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-bounce: cubic-bezier(0.34, 1.2, 0.64, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.4, 0.64, 1);
   --duration-fast: 150ms;
-  --duration-normal: 250ms;
-  --duration-slow: 400ms;
+  --duration-normal: 300ms;
+  --duration-slow: 450ms;
 }
 
 @layer base {
@@ -130,12 +124,13 @@
   }
 
   html {
-    background-color: var(--color-cream);
-    color: var(--color-plum);
+    background-color: #ffffff;
+    color: #141115;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     max-width: 100%;
     overflow-x: clip;
   }
@@ -150,68 +145,89 @@
     min-height: 100dvh;
     width: 100%;
     max-width: 100%;
-    background-color: var(--color-cream);
-    color: var(--color-plum);
+    background-color: #ffffff;
+    color: #141115;
+    font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
     overflow-x: clip;
   }
 
   ::selection {
-    background-color: var(--color-blush);
-    color: var(--color-plum);
+    background-color: #f472aa;
+    color: #ffffff;
   }
 
   h1,
   h2,
   h3,
-  h4,
   .font-display {
     font-family: var(--font-display);
+    font-optical-sizing: auto;
   }
 
-  /* High-contrast focus ring across interactive elements (inputs use their own ring) */
-  :focus-visible:not(input):not(textarea) {
-    outline: 2px solid var(--color-plum);
-    outline-offset: 3px;
+  :focus-visible:not(input):not(textarea):not(select) {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(244, 114, 170, 0.38);
   }
 }
 
 @layer components {
-  /* Safe-area bottom padding for sticky bars on phones */
+  .font-script {
+    font-family: var(--font-script);
+  }
+
+  .font-editorial {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+
   .pb-safe {
     padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
   }
 
-  /* Subtle floating / ambient animation */
-  @keyframes subtle-float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-4px);
+  .rottique-container {
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    max-width: 1425px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  @media (min-width: 1024px) {
+    .rottique-container {
+      padding-left: 52px;
+      padding-right: 52px;
     }
   }
 
-  /* Gentle soft pulse */
-  @keyframes soft-pulse {
-    0%,
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 0.95;
-      transform: scale(1.015);
-    }
+  .shadow-review {
+    box-shadow:
+      0 12px 32px -12px rgba(244, 114, 170, 0.2),
+      0 2px 10px rgba(20, 17, 21, 0.04);
   }
 
-  .animate-float {
-    animation: subtle-float 4s ease-in-out infinite;
+  /* Glossy sheen hover sweep on primary CTAs */
+  .btn-shimmer {
+    position: relative;
+    overflow: hidden;
   }
-
-  .animate-soft-pulse {
-    animation: soft-pulse 3s ease-in-out infinite;
+  .btn-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%) skewX(-18deg);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.32) 50%,
+      transparent 100%
+    );
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .btn-shimmer:hover::after {
+    transform: translateX(120%) skewX(-18deg);
   }
 }

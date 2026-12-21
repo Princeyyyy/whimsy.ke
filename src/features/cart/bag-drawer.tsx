@@ -73,8 +73,8 @@ export function BagDrawer() {
           aria-describedby={undefined}
           className={
             isDesktop
-              ? "border-line-strong bg-cream fixed top-0 right-0 bottom-0 z-50 flex h-dvh w-full max-w-md flex-col border-l shadow-2xl outline-none"
-              : "border-line-strong bg-cream fixed right-0 bottom-0 left-0 z-50 flex max-h-[90dvh] flex-col rounded-t-[28px] border-t outline-none"
+              ? "fixed top-0 right-0 bottom-0 z-50 flex h-dvh w-full max-w-md flex-col border-l border-[#ebebeb] bg-white shadow-2xl outline-none"
+              : "fixed right-0 bottom-0 left-0 z-50 flex max-h-[90dvh] flex-col rounded-t-[16px] border-t border-[#ebebeb] bg-white outline-none"
           }
         >
           {!isDesktop && (
@@ -102,19 +102,19 @@ export function BagDrawer() {
           </div>
 
           {/* Free Delivery Progress Ribbon */}
-          <div className="border-blush bg-mint/65 border-b px-5 py-3">
-            <div className="flex items-center justify-between gap-2 text-xs font-bold">
-              <span className="text-plum flex items-center gap-1.5">
-                <Sparkles className="size-4 shrink-0" aria-hidden="true" />
+          <div className="border-b border-[#ebebeb] bg-[#fff8f8] px-5 py-3">
+            <div className="flex items-center justify-between gap-2 text-xs font-medium">
+              <span className="flex items-center gap-1.5 text-black">
+                <Sparkles className="size-4 shrink-0 text-[#f982b3]" aria-hidden="true" />
                 {totals.qualifiesForFreeDelivery
                   ? copy.cart.freeDeliveryUnlocked
                   : copy.cart.freeDeliveryProgress(formatKES(totals.remainingForFreeDelivery))}
               </span>
-              <span className="font-display text-plum">{totals.freeDeliveryProgressPercent}%</span>
+              <span className="font-display text-black">{totals.freeDeliveryProgressPercent}%</span>
             </div>
-            <div className="border-line-strong mt-1.5 h-2.5 w-full overflow-hidden rounded-full border bg-white">
+            <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#f3e3e9]">
               <div
-                className="bg-bubblegum h-full transition-all duration-500 ease-out"
+                className="h-full bg-[#f982b3] transition-all duration-500 ease-out"
                 style={{ width: `${totals.freeDeliveryProgressPercent}%` }}
               />
             </div>

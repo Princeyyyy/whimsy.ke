@@ -12,8 +12,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         type={type}
         aria-invalid={hasError || undefined}
         className={cn(
-          "border-plum/40 text-plum placeholder:text-soft-plum/75 text-body focus-visible:border-line-strong shadow-sticker focus-visible:shadow-sticker flex min-h-12 w-full rounded-2xl border bg-white px-4 py-2.5 font-medium transition-all duration-150 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
-          hasError && "border-error bg-error-bg/35 focus-visible:border-error shadow-sticker",
+          "flex min-h-[48px] w-full rounded-[30px] border border-[#ebebeb] bg-white px-5 py-2.5 text-[14px] font-normal text-black transition-colors duration-150 placeholder:text-[#888888] focus-visible:border-[#f982b3] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+          hasError && "border-error bg-error-bg/35 focus-visible:border-error",
           className,
         )}
         ref={ref}
@@ -34,8 +34,8 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       <textarea
         aria-invalid={hasError || undefined}
         className={cn(
-          "border-plum/40 text-plum placeholder:text-soft-plum/75 text-body focus-visible:border-line-strong shadow-sticker focus-visible:shadow-sticker flex min-h-28 w-full rounded-2xl border bg-white p-4 font-medium transition-all duration-150 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
-          hasError && "border-error bg-error-bg/35 focus-visible:border-error shadow-sticker",
+          "flex min-h-28 w-full rounded-[10px] border border-[#ebebeb] bg-white p-4 text-[14px] font-normal text-black transition-colors duration-150 placeholder:text-[#888888] focus-visible:border-[#f982b3] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+          hasError && "border-error bg-error-bg/35 focus-visible:border-error",
           className,
         )}
         ref={ref}
@@ -49,7 +49,7 @@ Textarea.displayName = "Textarea";
 export function Label({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {
   return (
     <label
-      className={cn("font-display text-plum text-small mb-1.5 block font-semibold", className)}
+      className={cn("font-display mb-1.5 block text-[14px] font-medium text-black", className)}
       {...props}
     />
   );

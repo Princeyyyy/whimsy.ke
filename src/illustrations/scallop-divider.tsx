@@ -1,15 +1,13 @@
-import * as React from "react";
-
 export interface ScallopDividerProps {
+  fill?: string;
   flip?: boolean;
-  fill?: "cream" | "blush" | "lavender" | "mint" | "white";
   className?: string;
 }
 
 /**
- * Section divider. v1 used a scalloped SVG edge; the refined system uses clean,
- * flat section edges, so this renders nothing. Kept so layouts remain stable.
+ * Retained for API compatibility across secondary pages.
+ * The Rottique 1-to-1 layout uses crisp flat transitions without scalloped SVG waves.
  */
-export function ScallopDivider(_props: ScallopDividerProps): React.ReactNode {
+export function ScallopDivider(_props: ScallopDividerProps) {
   return null;
 }

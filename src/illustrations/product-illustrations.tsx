@@ -37,7 +37,6 @@ export type IllustrationKind =
 
 export type IllustrationView = "main" | "variant" | "detail" | "lifestyle";
 
-/** Tonal backdrop families (legacy names kept for data compatibility). */
 export type PastelBackdrop = "blush" | "lavender" | "mint" | "butter" | "cream";
 
 export interface ProductIllustrationProps {
@@ -46,21 +45,23 @@ export interface ProductIllustrationProps {
   backdrop?: PastelBackdrop;
   alt: string;
   className?: string;
+  /** Enable Rottique-style alternate image crossfade on parent `.group` hover */
+  enableHoverSwap?: boolean;
 }
 
 const backdropClasses: Record<PastelBackdrop, string> = {
-  blush: "bg-blush",
-  lavender: "bg-lavender",
-  mint: "bg-mint",
-  butter: "bg-butter",
-  cream: "bg-cream-subtle",
+  blush: "bg-[#f8f5f6]",
+  lavender: "bg-[#f7f5f9]",
+  mint: "bg-[#f4f7f5]",
+  butter: "bg-[#f9f8f3]",
+  cream: "bg-[#f5f5f5]",
 };
 
 const viewImageClasses: Record<IllustrationView, string> = {
   main: "",
-  variant: "hue-rotate-30 saturate-90",
-  detail: "scale-[1.6] origin-[50%_42%]",
-  lifestyle: "scale-[1.18] origin-bottom",
+  variant: "hue-rotate-15 saturate-95",
+  detail: "scale-[1.45] origin-[50%_42%]",
+  lifestyle: "scale-[1.15] origin-bottom",
 };
 
 const viewLabels: Record<Exclude<IllustrationView, "main">, string> = {
@@ -69,32 +70,33 @@ const viewLabels: Record<Exclude<IllustrationView, "main">, string> = {
   lifestyle: "In use",
 };
 
-/**
- * Product imagery.
- * - When a studio photograph exists for the product kind it is shown full-bleed.
- * - Otherwise a calm tonal "studio tile" with a monoline category glyph is used, so
- *   the grid stays cohesive while photography is being completed.
- * The 4 gallery views reuse the same asset with different crops / grades.
- */
 export function ProductIllustration({
   kind,
   view = "main",
   backdrop = "blush",
   alt,
   className,
+  enableHoverSwap = false,
 }: ProductIllustrationProps) {
   const photoConfig = PRODUCT_PHOTOS[kind];
-  const photoSrc = photoConfig?.src ?? "/products/shoulder-bag.png";
-  const objectPosition = photoConfig?.objectPosition ?? "center center";
+  const baseSrc = photoConfig?.src ?? "/products/shoulder-bag.png";
+  const isLifestyleWithRealPhoto = view === "lifestyle" && Boolean(photoConfig?.hoverSrc);
+  const photoSrc = isLifestyleWithRealPhoto ? photoConfig!.hoverSrc! : baseSrc;
+  const objectPosition = isLifestyleWithRealPhoto
+    ? (photoConfig?.hoverObjectPosition ?? "center center")
+    : (photoConfig?.objectPosition ?? "center center");
+
+  const showHoverImage = enableHoverSwap && view === "main" && Boolean(photoConfig?.hoverSrc);
 
   return (
     <div
       className={cn(
-        "relative flex aspect-4/5 w-full items-center justify-center overflow-hidden rounded-xl select-none",
+        "relative flex aspect-4/5 w-full items-center justify-center overflow-hidden rounded-[12px] select-none",
         backdropClasses[backdrop],
         className,
       )}
     >
+      {/* Primary studio image */}
       <Image
         src={photoSrc}
         alt={alt}
@@ -102,15 +104,30 @@ export function ProductIllustration({
         sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 90vw"
         style={{ objectPosition }}
         className={cn(
-          "object-cover transition-transform duration-500 ease-out",
-          photoConfig?.scale,
-          viewImageClasses[view],
+          "object-cover transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          !isLifestyleWithRealPhoto && photoConfig?.scale,
+          !isLifestyleWithRealPhoto && viewImageClasses[view],
+          showHoverImage && "group-hover:scale-[1.03] group-hover:opacity-0",
         )}
       />
 
-      {/* View label when viewing alternate gallery shots */}
+      {/* Secondary alternate image revealed smoothly on hover (Rottique-style!) */}
+      {showHoverImage && photoConfig?.hoverSrc && (
+        <Image
+          src={photoConfig.hoverSrc}
+          alt={`${alt} — alternate view`}
+          fill
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 90vw"
+          style={{ objectPosition: photoConfig.hoverObjectPosition ?? "center center" }}
+          className={cn(
+            "pointer-events-none scale-[1.02] object-cover opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 group-hover:opacity-100",
+            photoConfig.hoverScale,
+          )}
+        />
+      )}
+
       {view !== "main" && (
-        <span className="border-line text-plum font-display absolute bottom-2.5 left-2.5 z-20 rounded-full border bg-white/90 px-2.5 py-0.5 text-xs font-medium">
+        <span className="border-line text-plum absolute bottom-2.5 left-2.5 z-20 rounded-full border bg-white/90 px-2.5 py-0.5 font-sans text-xs font-medium">
           {viewLabels[view]}
         </span>
       )}

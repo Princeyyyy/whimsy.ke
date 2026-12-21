@@ -3,28 +3,16 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
 import { Drawer } from "vaul";
-import {
-  ChevronDown,
-  Gift,
-  Heart,
-  Menu,
-  PackageSearch,
-  Search,
-  ShoppingBag,
-  Sparkles,
-  Store,
-  X,
-} from "lucide-react";
+import { ChevronDown, Gift, Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { CATEGORIES } from "@/data/categories";
-import { siteConfig } from "@/config/site";
 import { getProductBySlug } from "@/lib/repositories";
 import { useHydrated, useShopStore } from "@/features/cart/store";
-import { BrandGlyph } from "@/illustrations/brand-glyph";
 import { ProductIllustration } from "@/illustrations/product-illustrations";
-import { HangTagPrice } from "@/components/ui/hang-tag-price";
-import { Badge } from "@/components/ui/badge";
+import { WhimsyLogo } from "@/components/shared/whimsy-logo";
 import { cn } from "@/lib/utils";
+import { formatKES } from "@/lib/formatters";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -35,374 +23,460 @@ export function SiteHeader() {
   const setBagOpen = useShopStore((s) => s.setBagOpen);
   const setSearchOpen = useShopStore((s) => s.setSearchOpen);
 
-  const [megaMenuOpen, setMegaMenuOpen] = React.useState(false);
-  const [activeCategorySlug, setActiveCategorySlug] = React.useState(CATEGORIES[0]?.slug ?? "bags");
+  const [openMenu, setOpenMenu] = React.useState<"bags" | "stationery" | "gifts" | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const [scrolled, setScrolled] = React.useState(false);
+
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const totalBagCount = hydrated ? items.reduce((sum, item) => sum + item.quantity, 0) : 0;
   const wishlistCount = hydrated ? wishlistSlugs.length : 0;
 
-  const activeCategory = CATEGORIES.find((c) => c.slug === activeCategorySlug) ?? CATEGORIES[0]!;
-  const featuredProduct = getProductBySlug(activeCategory.featuredProductSlug);
-
   const [lastPathname, setLastPathname] = React.useState(pathname);
   if (pathname !== lastPathname) {
     setLastPathname(pathname);
-    setMegaMenuOpen(false);
+    setOpenMenu(null);
     setMobileMenuOpen(false);
   }
 
+  const featuredBag = getProductBySlug("blush-shoulder-bag");
+  const featuredJournal = getProductBySlug("dotty-journal");
+  const featuredGift = getProductBySlug("little-joy-gift-bundle");
+
+  const navLinkClass =
+    "relative text-[14px] font-medium whitespace-nowrap text-[#141115] transition-colors duration-200 hover:text-[#e8629c] after:absolute after:-bottom-0.5 after:left-0 after:h-[1.5px] after:w-0 after:bg-[#f472aa] after:transition-all after:duration-300 hover:after:w-full";
+
   return (
-    <header className="border-plum/20 bg-cream/95 sticky top-0 z-30 w-full max-w-full border-b backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-(--spacing-container) items-center justify-between gap-2 px-3 sm:h-18 sm:gap-3 sm:px-6">
-        {/* Left: Mobile Menu Trigger + Brand Logo */}
-        <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+    <header
+      className={cn(
+        "sticky top-0 z-30 w-full max-w-full border-b transition-all duration-300",
+        scrolled
+          ? "border-[#ede8ea] bg-white/90 shadow-[0_6px_24px_rgba(20,17,21,0.05)] backdrop-blur-md"
+          : "border-[#ede8ea] bg-white",
+      )}
+      onMouseLeave={() => setOpenMenu(null)}
+    >
+      <div className="rottique-container relative flex h-[64px] items-center justify-between gap-2 lg:h-[74px] lg:gap-4">
+        {/* MOBILE LEFT: Hamburger */}
+        <div className="flex items-center lg:hidden">
           <Drawer.Root open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
             <Drawer.Trigger asChild>
               <button
                 type="button"
                 aria-label="Open navigation menu"
-                className="border-line-strong text-plum hover:bg-blush shadow-sticker inline-flex size-10 shrink-0 items-center justify-center rounded-full border bg-white transition-transform active:translate-y-0.5 sm:size-11 lg:hidden"
+                className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#141115] transition-colors hover:bg-[#fff6f9]"
               >
-                <Menu className="size-5" />
+                <Menu className="size-5" strokeWidth={1.75} />
               </button>
             </Drawer.Trigger>
             <Drawer.Portal>
-              <Drawer.Overlay className="bg-plum/45 fixed inset-0 z-50 backdrop-blur-[2px]" />
+              <Drawer.Overlay className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px]" />
               <Drawer.Content
                 aria-describedby={undefined}
-                className="border-line-strong bg-cream fixed right-0 bottom-0 left-0 z-50 flex max-h-[86dvh] flex-col rounded-t-[28px] border-t outline-none"
+                className="fixed right-0 bottom-0 left-0 z-50 flex max-h-[86dvh] flex-col rounded-t-[20px] border-t border-[#ede8ea] bg-white outline-none"
               >
-                <div className="bg-plum/25 mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full" />
-                <div className="border-blush flex items-center justify-between border-b px-5 py-3.5">
-                  <Drawer.Title className="font-display text-plum flex items-center gap-2 text-lg font-bold">
-                    <BrandGlyph mood="waving" size="sm" animated={false} className="size-9" />
-                    <span>Navigation</span>
+                <div className="mx-auto mt-3 h-1 w-12 shrink-0 rounded-full bg-[#e2dade]" />
+                <div className="flex items-center justify-between border-b border-[#ede8ea] px-5 py-4">
+                  <Drawer.Title>
+                    <WhimsyLogo size="sm" />
                   </Drawer.Title>
                   <Drawer.Close asChild>
                     <button
                       type="button"
                       aria-label="Close navigation menu"
-                      className="border-line-strong text-plum shadow-sticker inline-flex size-10 items-center justify-center rounded-full border bg-white"
+                      className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-[#ede8ea] text-[#141115]"
                     >
                       <X className="size-4" />
                     </button>
                   </Drawer.Close>
                 </div>
 
-                <div className="overflow-y-auto px-5 py-4 pb-10">
-                  <p className="font-display text-soft-plum mb-2.5 text-xs font-bold tracking-wider uppercase">
-                    Shop by Category
-                  </p>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    {CATEGORIES.map((cat) => (
+                <div className="overflow-y-auto px-5 py-5 pb-10">
+                  <nav className="space-y-0.5">
+                    {[
+                      { label: "Shop All", href: "/shop" },
+                      { label: "New In", href: "/collections/new-arrivals" },
+                      { label: "Bestsellers", href: "/collections/bestsellers" },
+                      { label: "Bags", href: "/shop?category=bags" },
+                      { label: "Home & Tableware", href: "/shop?category=home-tableware" },
+                      { label: "On the Go", href: "/shop?category=on-the-go" },
+                      { label: "Paper Goods", href: "/shop?category=paper-goods" },
+                      { label: "Beauty & Hobbies", href: "/shop?category=beauty-hobbies" },
+                      { label: "Gifting", href: "/shop?category=gifting" },
+                      { label: "Gift Builder (Save 10%)", href: "/gift-builder" },
+                      { label: "Track Order", href: "/track" },
+                      { label: "Saved Items", href: "/wishlist" },
+                    ].map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="flex items-center justify-between border-b border-[#f6f4f5] py-3 text-[15px] font-medium text-[#141115] transition-colors hover:text-[#e8629c]"
+                      >
+                        <span>{link.label}</span>
+                        <span className="text-[#a096a3]">→</span>
+                      </Link>
+                    ))}
+                  </nav>
+
+                  <div className="mt-6 grid grid-cols-2 gap-3">
+                    {CATEGORIES.slice(0, 4).map((cat) => (
                       <Link
                         key={cat.slug}
                         href={`/shop?category=${cat.slug}`}
-                        className="border-plum/30 hover:border-line-strong shadow-sticker flex items-center gap-2.5 rounded-2xl border bg-white p-2.5 transition-all"
+                        className="group relative aspect-square overflow-hidden rounded-[12px] bg-[#f6f4f5]"
                       >
-                        <div className="size-11 shrink-0">
-                          <ProductIllustration
-                            kind={cat.illustration}
-                            backdrop={cat.backdrop}
-                            alt={cat.name}
-                            className="aspect-square rounded-xl"
-                          />
+                        <ProductIllustration
+                          kind={cat.illustration}
+                          backdrop={cat.backdrop}
+                          alt={cat.name}
+                          className="aspect-square size-full rounded-[12px]"
+                        />
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-2.5">
+                          <span className="text-[13px] font-semibold text-white">
+                            {cat.shortName}
+                          </span>
                         </div>
-                        <span className="font-display text-plum text-xs leading-tight font-bold">
-                          {cat.name}
-                        </span>
                       </Link>
                     ))}
-                  </div>
-
-                  <div className="mt-5 space-y-2">
-                    <Link
-                      href="/gift-builder"
-                      className="border-line-strong bg-butter text-plum font-display shadow-sticker flex min-h-12 items-center justify-between rounded-2xl border px-4 py-2.5 font-bold"
-                    >
-                      <span className="flex items-center gap-2">
-                        <Gift className="size-5" />
-                        Build a Custom Gift Set (Save 10%)
-                      </span>
-                      <span>→</span>
-                    </Link>
-                    <div className="grid grid-cols-2 gap-2 pt-1">
-                      <Link
-                        href="/collections/new-arrivals"
-                        className="border-plum/25 text-plum font-display rounded-xl border bg-white px-3.5 py-2.5 text-sm font-semibold"
-                      >
-                        New Arrivals
-                      </Link>
-                      <Link
-                        href="/collections/bestsellers"
-                        className="border-plum/25 text-plum font-display rounded-xl border bg-white px-3.5 py-2.5 text-sm font-semibold"
-                      >
-                        Bestsellers
-                      </Link>
-                      <Link
-                        href="/track"
-                        className="border-plum/25 text-plum font-display rounded-xl border bg-white px-3.5 py-2.5 text-sm font-semibold"
-                      >
-                        Track Order
-                      </Link>
-                      {siteConfig.showDesignSystem ? (
-                        <Link
-                          href="/design-system"
-                          className="border-plum/25 bg-lavender/50 text-plum font-display rounded-xl border px-3.5 py-2.5 text-sm font-semibold"
-                        >
-                          Design System
-                        </Link>
-                      ) : (
-                        <Link
-                          href="/wishlist"
-                          className="border-plum/25 bg-blush/50 text-plum font-display rounded-xl border px-3.5 py-2.5 text-sm font-semibold"
-                        >
-                          Saved Wishes
-                        </Link>
-                      )}
-                    </div>
                   </div>
                 </div>
               </Drawer.Content>
             </Drawer.Portal>
           </Drawer.Root>
+        </div>
 
+        {/* BRAND LOGO */}
+        <div className="absolute left-1/2 -translate-x-1/2 lg:static lg:translate-x-0">
           <Link
             href="/"
-            className="group focus-visible:outline-plum flex min-w-0 items-center gap-2 rounded-2xl py-1 pr-1 sm:gap-2.5 sm:pr-2"
+            aria-label="Whimsy.KE Home"
+            className="inline-flex items-center py-1 transition-transform duration-200 hover:scale-[1.03]"
           >
-            <BrandGlyph
-              mood="happy"
-              size="sm"
-              animated={false}
-              className="size-9 shrink-0 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-6 sm:size-11"
-            />
-            <div className="min-w-0">
-              <span className="font-display text-plum block truncate text-lg leading-none font-bold tracking-tight sm:text-2xl">
-                Whimsy<span className="text-bubblegum-deep">.KE</span>
-              </span>
-              <span className="text-soft-plum hidden text-xs font-semibold sm:block">
-                Little things, big smiles.
-              </span>
-            </div>
+            <WhimsyLogo size="md" />
           </Link>
         </div>
 
-        {/* Center: Desktop Navigation + Mega-Menu */}
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
-          <div
-            className="relative"
-            onMouseEnter={() => setMegaMenuOpen(true)}
-            onMouseLeave={() => setMegaMenuOpen(false)}
-          >
-            <button
-              type="button"
-              aria-expanded={megaMenuOpen}
-              aria-haspopup="true"
-              onClick={() => setMegaMenuOpen((prev) => !prev)}
-              onKeyDown={(e) => {
-                if (e.key === "Escape") setMegaMenuOpen(false);
-              }}
+        {/* DESKTOP CENTER: 7 clean single-row nav links */}
+        <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex xl:gap-8">
+          <Link href="/shop" className={navLinkClass}>
+            Shop All
+          </Link>
+          <Link href="/collections/new-arrivals" className={navLinkClass}>
+            New In
+          </Link>
+
+          {/* Bags dropdown */}
+          <div className="relative" onMouseEnter={() => setOpenMenu("bags")}>
+            <Link
+              href="/shop?category=bags"
               className={cn(
-                "font-display text-plum hover:bg-blush/50 rounded-pill inline-flex min-h-11 items-center gap-1.5 px-4 py-2 text-sm font-semibold transition-colors",
-                megaMenuOpen && "bg-blush/60",
+                "inline-flex items-center gap-1 py-2 text-[14px] font-medium whitespace-nowrap text-[#141115] transition-colors hover:text-[#e8629c]",
+                openMenu === "bags" && "text-[#e8629c]",
               )}
             >
-              <Store className="size-4" aria-hidden="true" />
-              <span>Shop Categories</span>
+              <span>Bags</span>
               <ChevronDown
                 className={cn(
-                  "size-4 transition-transform duration-150",
-                  megaMenuOpen && "rotate-180",
+                  "size-3.5 transition-transform duration-200",
+                  openMenu === "bags" && "rotate-180",
                 )}
                 aria-hidden="true"
               />
-            </button>
-
-            {megaMenuOpen && (
-              <div
-                onKeyDown={(e) => {
-                  if (e.key === "Escape") setMegaMenuOpen(false);
-                }}
-                className="rounded-feature border-line-strong bg-cream shadow-sticker-plum-lg absolute top-full left-0 z-50 mt-2 grid w-[min(680px,calc(100vw-2rem))] grid-cols-12 gap-5 border p-5"
-              >
-                <div className="col-span-7 space-y-1.5">
-                  <p className="font-display text-soft-plum px-2 pb-1 text-xs font-bold tracking-wider uppercase">
-                    Browse by Category
-                  </p>
-                  {CATEGORIES.map((cat) => {
-                    const isSelected = cat.slug === activeCategorySlug;
-                    return (
+            </Link>
+            <AnimatePresence>
+              {openMenu === "bags" && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 6 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute top-full left-1/2 z-50 w-[440px] -translate-x-1/2 pt-3"
+                >
+                  <div className="grid grid-cols-12 gap-4 rounded-[14px] border border-[#ede8ea] bg-white p-5 shadow-[0_18px_42px_rgba(20,17,21,0.1)]">
+                    <div className="col-span-6 space-y-2.5">
+                      <p className="text-[11px] font-semibold tracking-wider text-[#8c828f] uppercase">
+                        Bags &amp; Carry
+                      </p>
                       <Link
-                        key={cat.slug}
-                        href={`/shop?category=${cat.slug}`}
-                        onMouseEnter={() => setActiveCategorySlug(cat.slug)}
-                        onFocus={() => setActiveCategorySlug(cat.slug)}
-                        className={cn(
-                          "flex items-center gap-3 rounded-2xl border px-3 py-2 transition-all",
-                          isSelected
-                            ? "border-line-strong shadow-sticker bg-white"
-                            : "border-transparent hover:bg-white/60",
-                        )}
+                        href="/shop?category=bags"
+                        className="block text-[14px] text-[#141115] transition-colors hover:text-[#e8629c]"
                       >
-                        <div className="size-10 shrink-0">
-                          <ProductIllustration
-                            kind={cat.illustration}
-                            backdrop={cat.backdrop}
-                            alt={cat.name}
-                            className="aspect-square rounded-xl"
-                          />
-                        </div>
-                        <div>
-                          <p className="font-display text-plum text-sm font-bold">{cat.name}</p>
-                          <p className="text-soft-plum line-clamp-1 text-xs">{cat.description}</p>
-                        </div>
+                        All Bags &amp; Pouches
                       </Link>
-                    );
-                  })}
-                  <div className="pt-2">
-                    <Link
-                      href="/shop"
-                      className="font-display text-plum hover:text-bubblegum-deep inline-flex items-center gap-1.5 px-2 text-xs font-bold transition-colors"
-                    >
-                      <span>View all products in Shop</span>
-                      <span className="transition-transform group-hover:translate-x-0.5">→</span>
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Featured Tile inside Mega-Menu */}
-                <div className="border-plum/20 shadow-sticker col-span-5 flex flex-col justify-between rounded-2xl border bg-white p-4">
-                  {featuredProduct ? (
-                    <>
-                      <div>
-                        <Badge variant="bestseller" className="mb-2">
-                          Featured in {activeCategory.shortName}
-                        </Badge>
-                        <Link href={`/products/${featuredProduct.slug}`} className="group block">
-                          <ProductIllustration
-                            kind={featuredProduct.illustration}
-                            backdrop={featuredProduct.backdrop}
-                            alt={featuredProduct.name}
-                            className="mb-3 aspect-4/3 transition-transform group-hover:scale-[1.02]"
-                          />
-                          <h3 className="font-display text-plum group-hover:text-bubblegum-deep text-base font-bold">
-                            {featuredProduct.name}
-                          </h3>
-                        </Link>
-                        <p className="text-soft-plum mt-1 line-clamp-2 text-xs">
-                          {featuredProduct.shortDescription}
-                        </p>
-                      </div>
-                      <div className="mt-3 flex items-center justify-between pt-2">
-                        <HangTagPrice
-                          price={featuredProduct.price}
-                          compareAtPrice={featuredProduct.compareAtPrice}
-                          size="sm"
+                      <Link
+                        href="/shop?category=on-the-go"
+                        className="block text-[14px] text-[#141115] transition-colors hover:text-[#e8629c]"
+                      >
+                        On the Go Essentials
+                      </Link>
+                      <Link
+                        href="/shop?category=beauty-hobbies"
+                        className="block text-[14px] text-[#141115] transition-colors hover:text-[#e8629c]"
+                      >
+                        Beauty &amp; Cosmetic Pouches
+                      </Link>
+                    </div>
+                    {featuredBag && (
+                      <Link
+                        href={`/products/${featuredBag.slug}`}
+                        className="group col-span-6 block"
+                      >
+                        <ProductIllustration
+                          kind={featuredBag.illustration}
+                          backdrop={featuredBag.backdrop}
+                          alt={featuredBag.name}
+                          className="aspect-square rounded-[10px] transition-transform duration-300 group-hover:scale-[1.03]"
                         />
-                        <Link
-                          href={`/products/${featuredProduct.slug}`}
-                          className="font-display text-plum hover:text-bubblegum-deep text-xs font-bold transition-colors"
-                        >
-                          View →
-                        </Link>
-                      </div>
-                    </>
-                  ) : null}
-                </div>
-              </div>
-            )}
+                        <p className="mt-2 text-[13px] font-medium text-[#141115] group-hover:text-[#e8629c]">
+                          {featuredBag.name}
+                        </p>
+                        <p className="text-[12px] text-[#594e5c]">{formatKES(featuredBag.price)}</p>
+                      </Link>
+                    )}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          <Link href="/shop?category=home-tableware" className={navLinkClass}>
+            Home &amp; Table
+          </Link>
+
+          {/* Stationery dropdown */}
+          <div className="relative" onMouseEnter={() => setOpenMenu("stationery")}>
+            <Link
+              href="/shop?category=paper-goods"
+              className={cn(
+                "inline-flex items-center gap-1 py-2 text-[14px] font-medium whitespace-nowrap text-[#141115] transition-colors hover:text-[#e8629c]",
+                openMenu === "stationery" && "text-[#e8629c]",
+              )}
+            >
+              <span>Stationery</span>
+              <ChevronDown
+                className={cn(
+                  "size-3.5 transition-transform duration-200",
+                  openMenu === "stationery" && "rotate-180",
+                )}
+                aria-hidden="true"
+              />
+            </Link>
+            <AnimatePresence>
+              {openMenu === "stationery" && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 6 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute top-full left-1/2 z-50 w-[440px] -translate-x-1/2 pt-3"
+                >
+                  <div className="grid grid-cols-12 gap-4 rounded-[14px] border border-[#ede8ea] bg-white p-5 shadow-[0_18px_42px_rgba(20,17,21,0.1)]">
+                    <div className="col-span-6 space-y-2.5">
+                      <p className="text-[11px] font-semibold tracking-wider text-[#8c828f] uppercase">
+                        Paper &amp; Desk
+                      </p>
+                      <Link
+                        href="/shop?category=paper-goods"
+                        className="block text-[14px] text-[#141115] transition-colors hover:text-[#e8629c]"
+                      >
+                        Journals &amp; Paper Goods
+                      </Link>
+                      <Link
+                        href="/shop?mood=desk-besties"
+                        className="block text-[14px] text-[#141115] transition-colors hover:text-[#e8629c]"
+                      >
+                        Desk &amp; Focus Edit
+                      </Link>
+                      <Link
+                        href="/shop?category=beauty-hobbies"
+                        className="block text-[14px] text-[#141115] transition-colors hover:text-[#e8629c]"
+                      >
+                        Hobbies &amp; Craft Kits
+                      </Link>
+                    </div>
+                    {featuredJournal && (
+                      <Link
+                        href={`/products/${featuredJournal.slug}`}
+                        className="group col-span-6 block"
+                      >
+                        <ProductIllustration
+                          kind={featuredJournal.illustration}
+                          backdrop={featuredJournal.backdrop}
+                          alt={featuredJournal.name}
+                          className="aspect-square rounded-[10px] transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                        <p className="mt-2 text-[13px] font-medium text-[#141115] group-hover:text-[#e8629c]">
+                          {featuredJournal.name}
+                        </p>
+                        <p className="text-[12px] text-[#594e5c]">
+                          {formatKES(featuredJournal.price)}
+                        </p>
+                      </Link>
+                    )}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Gifts dropdown */}
+          <div className="relative" onMouseEnter={() => setOpenMenu("gifts")}>
+            <Link
+              href="/shop?category=gifting"
+              className={cn(
+                "inline-flex items-center gap-1 py-2 text-[14px] font-medium whitespace-nowrap text-[#141115] transition-colors hover:text-[#e8629c]",
+                openMenu === "gifts" && "text-[#e8629c]",
+              )}
+            >
+              <span>Gifts</span>
+              <ChevronDown
+                className={cn(
+                  "size-3.5 transition-transform duration-200",
+                  openMenu === "gifts" && "rotate-180",
+                )}
+                aria-hidden="true"
+              />
+            </Link>
+            <AnimatePresence>
+              {openMenu === "gifts" && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 6 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute top-full left-1/2 z-50 w-[440px] -translate-x-1/2 pt-3"
+                >
+                  <div className="grid grid-cols-12 gap-4 rounded-[14px] border border-[#ede8ea] bg-white p-5 shadow-[0_18px_42px_rgba(20,17,21,0.1)]">
+                    <div className="col-span-6 space-y-2.5">
+                      <p className="text-[11px] font-semibold tracking-wider text-[#8c828f] uppercase">
+                        Curated Gifting
+                      </p>
+                      <Link
+                        href="/collections/sets-and-bundles"
+                        className="block text-[14px] text-[#141115] transition-colors hover:text-[#e8629c]"
+                      >
+                        Sets &amp; Bundles
+                      </Link>
+                      <Link
+                        href="/collections/gifts-under-1000"
+                        className="block text-[14px] text-[#141115] transition-colors hover:text-[#e8629c]"
+                      >
+                        Gifts Under KES 1,000
+                      </Link>
+                      <Link
+                        href="/collections/gifts-under-2000"
+                        className="block text-[14px] text-[#141115] transition-colors hover:text-[#e8629c]"
+                      >
+                        Gifts Under KES 2,000
+                      </Link>
+                      <Link
+                        href="/collections/sale"
+                        className="block text-[14px] font-medium text-[#be2669] hover:text-[#141115]"
+                      >
+                        Special Value Sale
+                      </Link>
+                    </div>
+                    {featuredGift && (
+                      <Link
+                        href={`/products/${featuredGift.slug}`}
+                        className="group col-span-6 block"
+                      >
+                        <ProductIllustration
+                          kind={featuredGift.illustration}
+                          backdrop={featuredGift.backdrop}
+                          alt={featuredGift.name}
+                          className="aspect-square rounded-[10px] transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                        <p className="mt-2 text-[13px] font-medium text-[#141115] group-hover:text-[#e8629c]">
+                          {featuredGift.name}
+                        </p>
+                        <p className="text-[12px] text-[#594e5c]">
+                          {formatKES(featuredGift.price)}
+                        </p>
+                      </Link>
+                    )}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           <Link
-            href="/collections/new-arrivals"
-            className="font-display text-plum hover:bg-blush/50 rounded-pill inline-flex min-h-11 items-center gap-1.5 px-4 py-2 text-sm font-semibold transition-colors"
-          >
-            <Sparkles className="size-4" aria-hidden="true" />
-            <span>New Arrivals</span>
-          </Link>
-
-          <Link
             href="/gift-builder"
-            className="font-display text-plum bg-butter/70 hover:bg-butter border-plum/30 rounded-pill shadow-sticker inline-flex min-h-11 items-center gap-1.5 border px-4 py-1.5 text-sm font-bold transition-all"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#fff0f6] px-3.5 py-1.5 text-[13.5px] font-medium whitespace-nowrap text-[#be2669] transition-colors duration-200 hover:bg-[#f472aa] hover:text-white"
           >
-            <Gift className="size-4" aria-hidden="true" />
+            <Gift className="size-3.5" aria-hidden="true" />
             <span>Gift Builder</span>
           </Link>
-
-          <Link
-            href="/track"
-            className="font-display text-plum hover:bg-blush/50 rounded-pill inline-flex min-h-11 items-center gap-1.5 px-4 py-2 text-sm font-semibold transition-colors"
-          >
-            <PackageSearch className="size-4" aria-hidden="true" />
-            <span>Track Order</span>
-          </Link>
-
-          {siteConfig.showDesignSystem && (
-            <Link
-              href="/design-system"
-              className="font-display text-soft-plum hover:text-plum hover:bg-lavender/50 rounded-pill inline-flex min-h-11 items-center px-3.5 py-2 text-xs font-bold transition-colors"
-            >
-              Design System
-            </Link>
-          )}
         </nav>
 
-        {/* Right: Search, Wishlist, Gift Bag */}
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        {/* RIGHT UTILITY CLUSTER */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+          <div
+            aria-label="Currency: Kenyan Shilling"
+            className="hidden items-center gap-1.5 pr-1 text-[13px] font-medium text-[#141115] xl:flex"
+          >
+            <span
+              aria-hidden="true"
+              className="inline-flex size-4.5 items-center justify-center rounded-full border border-[#ede8ea]"
+              style={{
+                background:
+                  "linear-gradient(180deg, #000000 0% 28%, #ffffff 28% 34%, #bb0000 34% 66%, #ffffff 66% 72%, #006600 72% 100%)",
+              }}
+            />
+            <span>KES</span>
+          </div>
+
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
             aria-label="Search collection (Ctrl+K)"
-            className="border-line-strong text-plum hover:bg-blush/50 shadow-sticker inline-flex size-10 items-center justify-center gap-2 rounded-full border bg-white transition-transform active:translate-y-0.5 sm:min-h-11 sm:w-auto sm:px-3.5 sm:py-2"
+            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full text-[#141115] transition-colors hover:bg-[#fff6f9] hover:text-[#e8629c]"
           >
-            <Search className="size-4 shrink-0" aria-hidden="true" />
-            <span className="font-display hidden text-xs font-semibold sm:inline">Search...</span>
+            <Search className="size-[19px]" strokeWidth={1.75} aria-hidden="true" />
           </button>
 
           <Link
-            href="/wishlist"
-            aria-label={`Saved favourites (${wishlistCount} items)`}
-            className="border-line-strong text-plum hover:bg-blush/50 shadow-sticker relative inline-flex size-10 shrink-0 items-center justify-center rounded-full border bg-white transition-transform active:translate-y-0.5 sm:size-11"
+            href="/track"
+            aria-label="Track order"
+            className="hidden size-9 items-center justify-center rounded-full text-[#141115] transition-colors hover:bg-[#fff6f9] hover:text-[#e8629c] lg:inline-flex"
           >
-            <Heart
-              className={cn("size-4 sm:size-5", wishlistCount > 0 && "fill-bubblegum text-plum")}
-              aria-hidden="true"
-            />
-            {wishlistCount > 0 && (
-              <span className="font-display border-line-strong bg-lavender text-plum absolute -top-1.5 -right-1.5 flex size-5 items-center justify-center rounded-full border text-[11px] font-bold">
-                {wishlistCount}
-              </span>
-            )}
+            <User className="size-[19px]" strokeWidth={1.75} aria-hidden="true" />
           </Link>
 
-          <button
+          <Link
+            href="/wishlist"
+            aria-label={`Saved items (${wishlistCount})`}
+            className="relative hidden size-9 items-center justify-center rounded-full text-[#141115] transition-colors hover:bg-[#fff6f9] hover:text-[#e8629c] lg:inline-flex"
+          >
+            <Heart className="size-[19px]" strokeWidth={1.75} aria-hidden="true" />
+            <span className="absolute -top-0.5 -right-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#f472aa] px-1 text-[10px] leading-none font-semibold text-white">
+              {wishlistCount}
+            </span>
+          </Link>
+
+          <motion.button
             type="button"
             onClick={() => setBagOpen(true)}
-            aria-label={`Open your shopping bag (${totalBagCount} items)`}
+            aria-label={`Open shopping bag (${totalBagCount} items)`}
             key={bagBounceTick}
-            className={cn(
-              "border-line-strong bg-bubblegum text-plum hover:bg-bubblegum-hover shadow-sticker relative inline-flex min-h-10 items-center gap-1.5 rounded-full border px-2.5 py-1.5 transition-all active:translate-y-0.5 sm:min-h-11 sm:gap-2 sm:px-3.5 sm:py-2",
-              bagBounceTick > 0 && "motion-safe:animate-bounce",
-            )}
-            style={
-              bagBounceTick > 0
-                ? { animationIterationCount: 2, animationDuration: "320ms" }
-                : undefined
-            }
+            animate={bagBounceTick > 0 ? { scale: [1, 1.2, 0.94, 1] } : undefined}
+            transition={{ duration: 0.35 }}
+            className="relative inline-flex size-9 cursor-pointer items-center justify-center rounded-full text-[#141115] transition-colors hover:bg-[#fff6f9] hover:text-[#e8629c]"
           >
-            <ShoppingBag className="size-4 shrink-0 sm:size-5" aria-hidden="true" />
-            <span className="font-display hidden text-xs font-bold min-[380px]:inline sm:text-sm">
-              Bag
-            </span>
+            <ShoppingBag className="size-[19px]" strokeWidth={1.75} aria-hidden="true" />
             <span
               aria-live="polite"
-              className="font-display border-line-strong bg-butter text-plum inline-flex min-w-5.5 items-center justify-center rounded-full border px-1.5 py-0.5 text-[11px] font-bold sm:min-w-6 sm:text-xs"
+              className="absolute -top-0.5 -right-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#f472aa] px-1 text-[10px] leading-none font-semibold text-white"
             >
               {totalBagCount}
             </span>
-          </button>
+          </motion.button>
         </div>
       </div>
     </header>

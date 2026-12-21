@@ -39,19 +39,16 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
   return (
     <div>
       {/* Quick Collection Switcher Strip */}
-      <div className="border-plum/15 overflow-x-auto border-b bg-white/80 py-2.5">
-        <div className="mx-auto flex max-w-(--spacing-container) items-center gap-2 px-4 whitespace-nowrap sm:px-6">
-          <span className="font-display text-soft-plum mr-1 text-xs font-bold uppercase">
-            Collections:
-          </span>
+      <div className="overflow-x-auto border-b border-[#ebebeb] bg-white py-3">
+        <div className="rottique-container flex items-center gap-2 whitespace-nowrap">
           {allCollections.map((c) => (
             <Link
               key={c.slug}
               href={`/collections/${c.slug}`}
-              className={`font-display rounded-full border px-3.5 py-1 text-xs font-bold transition-all ${
+              className={`font-display rounded-[30px] px-4 py-1.5 text-[13px] font-medium transition-colors ${
                 c.slug === slug
-                  ? "border-line-strong bg-bubblegum text-plum shadow-sticker"
-                  : "border-plum/25 bg-cream text-plum hover:bg-blush/50"
+                  ? "bg-[#f982b3] text-white"
+                  : "bg-[#f5f5f5] text-[#111111] hover:bg-[#fff0f6]"
               }`}
             >
               {c.title}

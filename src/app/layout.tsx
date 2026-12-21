@@ -1,6 +1,7 @@
 ﻿import type { Metadata, Viewport } from "next";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
-import { bricolage, hanken } from "@/lib/fonts";
+import { MotionConfig } from "motion/react";
+import { fraunces, lobsterTwo, plusJakarta } from "@/lib/fonts";
 import { siteConfig } from "@/config/site";
 import { copy } from "@/config/i18n";
 import { env } from "@/env";
@@ -14,7 +15,7 @@ import { StickerToaster } from "@/components/ui/toaster";
 import "@/styles/globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#F8F4F3",
+  themeColor: "#EC75A7",
   width: "device-width",
   initialScale: 1,
 };
@@ -22,10 +23,15 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} â€” ${siteConfig.slogan}`,
+    default: `${siteConfig.name} — ${siteConfig.slogan}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  icons: {
+    icon: "/brand/whimsy-favicon.jpg",
+    apple: "/brand/whimsy-favicon.jpg",
+    shortcut: "/brand/whimsy-favicon.jpg",
+  },
   robots: env.ALLOW_INDEXING
     ? { index: true, follow: true }
     : { index: false, follow: false, nocache: true },
@@ -33,7 +39,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: siteConfig.locale,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} â€” ${siteConfig.slogan}`,
+    title: `${siteConfig.name} — ${siteConfig.slogan}`,
     description: siteConfig.description,
   },
 };
@@ -44,29 +50,35 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${hanken.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${fraunces.variable} ${plusJakarta.variable} ${lobsterTwo.variable}`}
+      suppressHydrationWarning
+    >
       <body className="flex min-h-dvh flex-col antialiased">
         <a
           href="#main-content"
-          className="font-display border-line-strong bg-butter text-plum focus:shadow-sticker sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:border focus:px-4 focus:py-2 focus:font-bold"
+          className="border-line-strong bg-butter text-plum sr-only font-sans focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:border focus:px-4 focus:py-2 focus:font-semibold"
         >
           {copy.header.skipToContent}
         </a>
 
-        <NuqsAdapter>
-          <AnnouncementBar />
-          <SiteHeader />
+        <MotionConfig reducedMotion="user">
+          <NuqsAdapter>
+            <AnnouncementBar />
+            <SiteHeader />
 
-          <main id="main-content" className="w-full max-w-full min-w-0 flex-1 overflow-x-clip">
-            {children}
-          </main>
+            <main id="main-content" className="w-full max-w-full min-w-0 flex-1 overflow-x-clip">
+              {children}
+            </main>
 
-          <SiteFooter />
-          <MobileBottomNavAndWhatsApp />
-          <BagDrawer />
-          <SearchOverlay />
-          <StickerToaster />
-        </NuqsAdapter>
+            <SiteFooter />
+            <MobileBottomNavAndWhatsApp />
+            <BagDrawer />
+            <SearchOverlay />
+            <StickerToaster />
+          </NuqsAdapter>
+        </MotionConfig>
       </body>
     </html>
   );

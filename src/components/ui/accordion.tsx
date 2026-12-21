@@ -13,10 +13,7 @@ export const AccordionItem = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <AccordionPrimitive.Item
     ref={ref}
-    className={cn(
-      "rounded-card border-plum/25 data-[state=open]:border-line-strong shadow-sticker mb-3 overflow-hidden border bg-white transition-colors",
-      className,
-    )}
+    className={cn("border-b border-[#ebebeb] bg-white transition-colors", className)}
     {...props}
   />
 ));
@@ -30,7 +27,7 @@ export const AccordionTrigger = React.forwardRef<
     <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
-        "font-display text-plum text-h4 hover:bg-blush/25 flex min-h-13 flex-1 items-center justify-between gap-3 px-5 py-4 text-left font-semibold transition-all [&[data-state=open]>svg]:rotate-180",
+        "font-display flex min-h-13 flex-1 cursor-pointer items-center justify-between gap-3 py-4 text-left text-[15px] font-medium text-black transition-colors hover:text-[#e64c8e] [&[data-state=open]>svg]:rotate-180",
         className,
       )}
       {...props}
@@ -38,7 +35,7 @@ export const AccordionTrigger = React.forwardRef<
       {children}
       <ChevronDown
         aria-hidden="true"
-        className="text-plum size-5 shrink-0 transition-transform duration-200"
+        className="size-4 shrink-0 text-[#555555] transition-transform duration-200"
       />
     </AccordionPrimitive.Trigger>
   </AccordionPrimitive.Header>
@@ -51,10 +48,10 @@ export const AccordionContent = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <AccordionPrimitive.Content
     ref={ref}
-    className="text-soft-plum text-body data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden"
+    className="data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden text-[14px] leading-relaxed text-[#555555]"
     {...props}
   >
-    <div className={cn("border-blush/60 border-t px-5 pt-3 pb-5", className)}>{children}</div>
+    <div className={cn("pt-1 pb-5", className)}>{children}</div>
   </AccordionPrimitive.Content>
 ));
 AccordionContent.displayName = AccordionPrimitive.Content.displayName;

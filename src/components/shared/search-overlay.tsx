@@ -72,7 +72,7 @@ export function SearchOverlay() {
           </DialogClose>
         </div>
 
-        <Command className="bg-cream flex h-full w-full flex-col overflow-hidden">
+        <Command className="flex h-full w-full flex-col overflow-hidden bg-white">
           {/* Pill Sticker Search Input Box */}
           <div className="border-blush/80 border-b px-4 pt-3.5 pb-3 sm:px-5">
             <div className="border-line-strong focus-within:border-line-strong shadow-sticker focus-within:shadow-sticker flex min-h-12 w-full items-center gap-2.5 rounded-full border bg-white px-4 py-2 transition-all">
