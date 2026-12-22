@@ -8,7 +8,7 @@ import { ArrowRight, Sparkles } from "lucide-react";
 /**
  * Elevated Boutique Editorial Hero:
  * - Soft dreamy blush-pink woven backdrop with subtle ambient glow orbs & gentle scroll parallax
- * - Flawless centerpiece gift note card with floating satin bow (zero clipping on ANY viewport!)
+ * - Flawless centerpiece gift note card (zero clipping on ANY viewport!)
  * - Crisp Fraunces editorial serif + animated shimmer CTA
  */
 export function HeroBanner() {
@@ -73,16 +73,6 @@ export function HeroBanner() {
         <div
           aria-hidden="true"
           className="absolute inset-0 -rotate-2 rounded-[26px] bg-white/50 shadow-[0_16px_40px_rgba(190,65,120,0.14)] backdrop-blur-xs"
-        />
-
-        {/* Decorative Vector Satin Ribbon Bow perched on top-right corner */}
-        <motion.img
-          src="/brand/hero-satin-bow.svg"
-          alt=""
-          aria-hidden="true"
-          animate={{ rotate: [10, 14, 10], y: [0, -3, 0] }}
-          transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute -top-8 -right-6 z-30 w-24 drop-shadow-[0_10px_20px_rgba(190,65,120,0.2)] select-none sm:-top-11 sm:-right-10 sm:w-32"
         />
 
         {/* Main Cream Cardstock Panel */}

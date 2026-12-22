@@ -4,52 +4,32 @@ export interface WhimsyLogoProps {
   className?: string;
   size?: "sm" | "md" | "lg";
   color?: "pink" | "white";
-  showMark?: boolean;
 }
 
 /**
- * Official Whimsy.KE Brand Lockup:
- * Pairs the official emblem mark (`logo-mark-pink.svg` / `logo-mark-white.svg`)
- * with the vector wordmark (`whimsy-wordmark-pink.svg` / `whimsy-wordmark-white.svg`).
+ * Self-hosted Lobster Two italic cursive wordmark for Whimsy.KE.
  */
-export function WhimsyLogo({
-  className,
-  size = "md",
-  color = "pink",
-  showMark = true,
-}: WhimsyLogoProps) {
-  const markSrc =
-    color === "pink" ? "/brand/logo-mark-pink.svg?v=2" : "/brand/logo-mark-white.svg?v=2";
-  const wordmarkSrc =
-    color === "pink" ? "/brand/whimsy-wordmark-pink.svg" : "/brand/whimsy-wordmark-white.svg";
-
+export function WhimsyLogo({ className, size = "md", color = "pink" }: WhimsyLogoProps) {
   return (
-    <span className={cn("inline-flex items-center gap-2 select-none", className)}>
-      {showMark && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={markSrc}
-          alt=""
-          aria-hidden="true"
-          className={cn(
-            "block w-auto shrink-0 object-contain",
-            size === "sm" && "h-[28px]",
-            size === "md" && "h-[34px] sm:h-[38px]",
-            size === "lg" && "h-[44px] sm:h-[50px]",
-          )}
-        />
+    <span
+      className={cn(
+        "font-script inline-flex items-baseline leading-none font-bold italic select-none",
+        color === "pink" ? "text-[#f26ba4]" : "text-white",
+        size === "sm" && "text-[25px]",
+        size === "md" && "text-[28px] sm:text-[32px]",
+        size === "lg" && "text-[34px] sm:text-[40px]",
+        className,
       )}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={wordmarkSrc}
-        alt="Whimsy.ke"
+    >
+      Whimsy
+      <span
         className={cn(
-          "block w-auto shrink-0 object-contain",
-          size === "sm" && "h-[26px]",
-          size === "md" && "h-[32px] sm:h-[35px]",
-          size === "lg" && "h-[40px] sm:h-[46px]",
+          "font-display ml-0.5 text-[0.58em] font-semibold tracking-wide not-italic",
+          color === "pink" ? "text-[#141115]/70" : "text-white/90",
         )}
-      />
+      >
+        .ke
+      </span>
     </span>
   );
 }
